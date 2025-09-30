@@ -24,6 +24,7 @@ from smc_signals.ml.predict import (
 )
 from smc_signals.storage.database import db
 from smc_signals.utils.logging import get_logger
+from smc_signals.notifications.telegram import send_signal_notification
 
 logger = get_logger(__name__)
 
@@ -449,6 +450,22 @@ def generate_signals(
                 logger.info("Signals saved to database")
         except Exception as e:
             logger.error(f"Failed to save signals to database: {e}")
+    
+    # Send Telegram notifications for high-quality signals
+    try:
+        high_quality_signals = [s for s in final_signals if s.get('confidence', 0) >= 70]
+        
+        if high_quality_signals and settings.telegram_enabled:
+            for signal in high_quality_signals:
+                try:
+                    success = send_signal_notification(signal)
+                    if success and not quiet:
+                        logger.info(f"Telegram notification sent for {signal['symbol']} {signal['direction']} signal")
+                except Exception as e:
+                    logger.warning(f"Failed to send Telegram notification for {signal.get('symbol', 'unknown')}: {e}")
+                    
+    except Exception as e:
+        logger.warning(f"Telegram notification error: {e}")
     
     # Save to file
     if output_file:

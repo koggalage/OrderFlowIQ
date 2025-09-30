@@ -420,17 +420,25 @@ elif st.session_state.page == "settings":
                     )
                     
                     test_message = f"""
-🧪 TEST NOTIFICATION
+🧪 **TEST NOTIFICATION**
 
-SMC Signals Dashboard Test
-Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
-Status: ✅ Telegram integration working!
+**OrderFlowIQ - SMC Signals Dashboard**
+📅 Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+✅ Status: Telegram integration working!
+🎯 Chat ID: {config.telegram_recipients}
 
-#SMCSignals #Test
+*This is a test message to verify your Telegram notifications are properly configured.*
+
+#OrderFlowIQ #SMCSignals #Test
                     """.strip()
                     
-                    notifier.send_message(test_message)
-                    st.success("✅ Test notification sent successfully!")
+                    results = notifier.send_message(test_message)
+                    if any(results.values()):
+                        successful_recipients = [recipient for recipient, success in results.items() if success]
+                        st.success(f"✅ Test notification sent successfully to {len(successful_recipients)} recipient(s)!")
+                        st.info(f"📱 Sent to: {', '.join(successful_recipients)}")
+                    else:
+                        st.error("❌ Failed to send test notification to any recipients")
                     
                 except Exception as e:
                     st.error(f"❌ Telegram test failed: {e}")
@@ -454,8 +462,11 @@ Status: ✅ Telegram integration working!
         st.write(f"• Database: {config.db_path}")
         if config.telegram_enabled:
             st.write("• Telegram: ✅ Enabled")
+            if config.telegram_recipients:
+                st.write(f"• Chat ID: {config.telegram_recipients}")
         else:
             st.write("• Telegram: ❌ Disabled")
+            st.write("• Configure in .env file to enable notifications")
 
 # Logs Page
 elif st.session_state.page == "logs":
