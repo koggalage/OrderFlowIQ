@@ -7,6 +7,7 @@ import json
 import sqlite3
 
 import pandas as pd
+import pytz
 from sqlalchemy import (
     Boolean, Column, DateTime, Float, Integer, String, Text, 
     create_engine, MetaData, Table
@@ -467,21 +468,29 @@ class DatabaseManager:
             return
         
         try:
-            # Send notifications for each new signal
+            import pytz
+            singapore_tz = pytz.timezone('Asia/Singapore')
+            
+            # Send notifications for each new signal with 70%+ confidence
             for i, signal_id in enumerate(signal_ids):
                 if i < len(signals):
                     signal = signals[i].copy()
                     signal["id"] = signal_id
                     
-                    # Send Telegram notification
-                    success = send_signal_notification(signal)
-                    
-                    if success:
-                        # Mark signal as notified
-                        self._mark_signal_as_notified(signal_id)
-                        logger.info(f"Telegram notification sent for signal {signal_id}")
+                    # Only send notifications for high-quality signals (70%+ confidence)
+                    if signal.get('confidence', 0) >= 70:
+                        # Send Telegram notification
+                        success = send_signal_notification(signal)
+                        
+                        if success:
+                            # Mark signal as notified
+                            self._mark_signal_as_notified(signal_id)
+                            singapore_time = datetime.now(singapore_tz).strftime('%Y-%m-%d %H:%M:%S SGT')
+                            logger.info(f"Telegram notification sent for {signal['symbol']} {signal['direction']} signal at {singapore_time}")
+                        else:
+                            logger.debug(f"Telegram notification failed for signal {signal_id}")
                     else:
-                        logger.debug(f"Telegram notification not sent for signal {signal_id}")
+                        logger.debug(f"Signal {signal_id} confidence {signal.get('confidence', 0):.1f}% below notification threshold (70%)")
         
         except Exception as e:
             logger.error(f"Error sending Telegram notifications: {e}")

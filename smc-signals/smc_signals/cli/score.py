@@ -5,6 +5,7 @@ from datetime import datetime
 import json
 import sys
 from pathlib import Path
+import pytz
 
 import pandas as pd
 
@@ -430,10 +431,14 @@ def generate_signals(
     # Limit number of signals
     final_signals = ranked_signals[:max_signals]
     
-    # Add timestamp
-    current_time = datetime.now()
+    # Add timestamp in Singapore timezone
+    singapore_tz = pytz.timezone('Asia/Singapore')
+    current_time = datetime.now(singapore_tz)
+    
     for signal in final_signals:
         signal["generated_at"] = current_time.isoformat()
+        signal["generated_at_utc"] = datetime.now().isoformat()
+        signal["timezone"] = "Asia/Singapore"
     
     # Create summary
     summary = create_signal_summary(final_signals)
@@ -442,30 +447,19 @@ def generate_signals(
         logger.info(f"Final signals: {len(final_signals)}")
         logger.info(f"Summary: {summary}")
     
-    # Save to database
+    # Save to database (this will automatically handle Telegram notifications)
     if save_to_db:
         try:
-            db.save_signals(final_signals)
+            signal_ids = db.save_signals(final_signals)
             if not quiet:
-                logger.info("Signals saved to database")
+                singapore_time = current_time.strftime('%Y-%m-%d %H:%M:%S SGT')
+                logger.info(f"Signals saved to database at {singapore_time}")
+                if signal_ids:
+                    logger.info(f"Database will handle Telegram notifications for {len(signal_ids)} new signals")
         except Exception as e:
             logger.error(f"Failed to save signals to database: {e}")
     
-    # Send Telegram notifications for high-quality signals
-    try:
-        high_quality_signals = [s for s in final_signals if s.get('confidence', 0) >= 70]
-        
-        if high_quality_signals and settings.telegram_enabled:
-            for signal in high_quality_signals:
-                try:
-                    success = send_signal_notification(signal)
-                    if success and not quiet:
-                        logger.info(f"Telegram notification sent for {signal['symbol']} {signal['direction']} signal")
-                except Exception as e:
-                    logger.warning(f"Failed to send Telegram notification for {signal.get('symbol', 'unknown')}: {e}")
-                    
-    except Exception as e:
-        logger.warning(f"Telegram notification error: {e}")
+    # Remove duplicate notification code since database handles it now
     
     # Save to file
     if output_file:

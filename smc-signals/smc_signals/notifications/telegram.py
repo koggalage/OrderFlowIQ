@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import Dict, List, Optional, Union
 import requests
 from urllib.parse import quote
+import pytz
 
 from smc_signals.config import get_settings
 from smc_signals.utils.logging import get_logger
@@ -243,12 +244,32 @@ class TelegramNotifier:
         if signal.get("reasoning"):
             message += f"\n💡 *Reasoning*: {signal['reasoning']}"
         
-        # Add timestamp
-        created_at = signal.get("created_at")
+        # Add timestamp in Singapore timezone
+        created_at = signal.get("created_at") or signal.get("generated_at")
         if isinstance(created_at, str):
-            created_at = datetime.fromisoformat(created_at.replace('Z', '+00:00'))
+            try:
+                # Try to parse as ISO format
+                if 'T' in created_at:
+                    created_at = datetime.fromisoformat(created_at.replace('Z', '+00:00'))
+                else:
+                    created_at = datetime.fromisoformat(created_at)
+            except:
+                created_at = None
+        
         if created_at:
-            timestamp = created_at.strftime("%Y-%m-%d %H:%M UTC")
+            # Convert to Singapore timezone
+            singapore_tz = pytz.timezone('Asia/Singapore')
+            if created_at.tzinfo is None:
+                # Assume UTC if no timezone info
+                created_at = pytz.UTC.localize(created_at)
+            singapore_time = created_at.astimezone(singapore_tz)
+            timestamp = singapore_time.strftime("%Y-%m-%d %H:%M SGT")
+            message += f"\n\n⏰ Generated: `{timestamp}`"
+        else:
+            # Fallback to current Singapore time
+            singapore_tz = pytz.timezone('Asia/Singapore')
+            current_singapore = datetime.now(singapore_tz)
+            timestamp = current_singapore.strftime("%Y-%m-%d %H:%M SGT")
             message += f"\n\n⏰ Generated: `{timestamp}`"
         
         # Add disclaimer
@@ -262,17 +283,21 @@ class TelegramNotifier:
         Returns:
             Formatted test message
         """
-        timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        singapore_tz = pytz.timezone('Asia/Singapore')
+        timestamp = datetime.now(singapore_tz).strftime("%Y-%m-%d %H:%M:%S SGT")
         
         message = f"""🧪 *SMC Signals Test Notification*
 
 ✅ Telegram integration is working correctly!
 
-🤖 System: SMC Signals v1.0
+🤖 System: OrderFlowIQ SMC Signals v2.0
 ⏰ Time: `{timestamp}`
 📡 Status: All systems operational
+🌏 Timezone: Singapore (SGT)
 
-This is a test message to verify your Telegram notification setup."""
+This is a test message to verify your Telegram notification setup.
+
+#OrderFlowIQ #SMCSignals #Test"""
         
         return message
     
