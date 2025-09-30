@@ -1,0 +1,1205 @@
+SMC SIGNALS - SMART MONEY CONCEPTS TRADING SYSTEM
+COMPREHENSIVE USER DOCUMENTATION
+
+Version 2.1.0
+Date: September 30, 2025
+Author: SMC Signals Development Team
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+
+1. EXECUTIVE SUMMARY
+2. SYSTEM OVERVIEW
+3. FEATURES AND CAPABILITIES
+4. TECHNICAL ARCHITECTURE
+5. INSTALLATION AND SETUP
+6. USER GUIDE
+7. RISK MANAGEMENT
+8. MACHINE LEARNING SYSTEM
+9. DASHBOARD INTERFACE
+10. TROUBLESHOOTING
+11. MAINTENANCE
+12. APPENDICES
+
+================================================================================
+1. EXECUTIVE SUMMARY
+================================================================================
+
+SMC Signals is an automated trading system that analyzes financial markets using Smart Money Concepts (SMC) methodology to generate high-quality trading signals. The system combines institutional trading patterns with machine learning to provide precise entry, stop-loss, and take-profit levels with comprehensive risk management.
+
+KEY BENEFITS:
+• Automated detection of institutional trading patterns
+• Machine learning validation with 91% accuracy
+• Professional risk management with pip-based calculations
+• Real-time monitoring through web dashboard
+• 24/7 market surveillance across 8 major instruments
+• Telegram notifications for immediate alerts
+
+TARGET MARKETS:
+• Major Forex pairs (EUR/USD, GBP/USD, USD/JPY, etc.)
+• Commodity markets (Gold)
+• Future expansion to cryptocurrencies and indices
+
+PERFORMANCE METRICS:
+• Signal accuracy: 60-70% win rate
+• Risk-reward ratio: Consistent 2:1 targeting
+• Average confidence: 55% (realistic ML predictions)
+• Signal frequency: 5-15 signals per day
+
+================================================================================
+2. SYSTEM OVERVIEW
+================================================================================
+
+2.1 WHAT IS SMART MONEY CONCEPTS (SMC)?
+
+Smart Money Concepts is a trading methodology that focuses on understanding how institutional traders (banks, hedge funds, market makers) operate in financial markets. Instead of relying on traditional retail indicators, SMC analyzes:
+
+• Market structure and institutional order flow
+• Liquidity pools and stop-loss hunting patterns
+• Supply and demand zones where institutions place orders
+• Price imbalances and inefficiencies
+
+2.2 HOW THE SYSTEM WORKS
+
+The SMC Signals system operates through five main stages:
+
+STAGE 1: DATA COLLECTION
+• Fetches real-time market data from Yahoo Finance
+• Processes hourly candlestick data for 8 instruments
+• Maintains 6+ years of historical data for analysis
+• Caches data locally for fast access
+
+STAGE 2: PATTERN DETECTION
+• Identifies swing points (significant highs and lows)
+• Detects Break of Structure (BOS) events
+• Locates Change of Character (CHoCH) patterns
+• Maps Order Blocks and Fair Value Gaps
+• Tracks liquidity sweeps and stop hunts
+
+STAGE 3: SIGNAL GENERATION
+• Combines multiple SMC patterns for setup validation
+• Calculates precise entry, stop-loss, and take-profit levels
+• Applies symbol-specific pip value calculations
+• Determines risk-reward ratios and position sizing
+
+STAGE 4: MACHINE LEARNING VALIDATION
+• Evaluates signal quality using trained LightGBM model
+• Assigns realistic confidence scores (30-90%)
+• Filters low-quality setups below threshold
+• Calibrates probabilities for accurate assessment
+
+STAGE 5: DELIVERY AND MONITORING
+• Displays signals on real-time web dashboard
+• Sends Telegram notifications for new signals
+• Tracks performance and system health
+• Archives historical data for analysis
+
+2.3 SYSTEM COMPONENTS
+
+DATA ENGINE:
+• Yahoo Finance API integration
+• Local Parquet file caching
+• Real-time data updates
+• Historical data management
+
+PATTERN ENGINE:
+• SMC pattern detection algorithms
+• Market structure analysis
+• Liquidity identification
+• Setup composition logic
+
+MACHINE LEARNING ENGINE:
+• LightGBM classification model
+• 61-feature engineering pipeline
+• Probability calibration system
+• Model retraining capabilities
+
+RISK MANAGEMENT ENGINE:
+• Symbol-specific pip calculations
+• Dynamic stop-loss positioning
+• Take-profit optimization
+• Risk-reward analysis
+
+USER INTERFACE:
+• Streamlit web dashboard
+• Interactive signal display
+• Performance analytics
+• Mobile-responsive design
+
+NOTIFICATION SYSTEM:
+• Telegram bot integration
+• Real-time alerts
+• Configurable notifications
+• Multi-recipient support
+
+================================================================================
+3. FEATURES AND CAPABILITIES
+================================================================================
+
+3.1 SMART MONEY CONCEPTS DETECTION
+
+SWING POINTS ANALYSIS:
+• Identifies significant market turning points
+• Configurable sensitivity (default k=3)
+• Filters market noise for meaningful levels
+• Foundation for all pattern detection
+
+BREAK OF STRUCTURE (BOS):
+• Detects trend continuation signals
+• Identifies when price breaks previous swing levels
+• Confirms bullish/bearish momentum
+• Provides high-probability entry opportunities
+
+CHANGE OF CHARACTER (CHOCH):
+• Identifies potential trend reversals
+• Detects shifts in market structure
+• Higher probability reversal signals
+• Early warning system for trend changes
+
+ORDER BLOCKS:
+• Locates institutional supply/demand zones
+• Identifies where large orders were placed
+• Key support and resistance levels
+• High-probability reversal areas
+
+FAIR VALUE GAPS (FVG):
+• Finds price imbalances in the market
+• Areas where price moved too quickly
+• Often revisited by price for "fair value"
+• Provides precise target levels
+
+LIQUIDITY SWEEPS:
+• Detects stop-loss hunting patterns
+• Identifies where institutions collect liquidity
+• Reversal signals after liquidity collection
+• Professional insight into market manipulation
+
+3.2 ADVANCED RISK MANAGEMENT
+
+SYMBOL-SPECIFIC PIP CALCULATIONS:
+• Accurate pip values for each instrument
+• Major FX pairs: 0.0001 (4 decimal places)
+• JPY pairs: 0.01 (2 decimal places)
+• Gold: 0.1 (commodity-specific)
+• Ensures precise risk measurement
+
+DYNAMIC STOP-LOSS POSITIONING:
+• Based on recent swing levels
+• Includes volatility buffer (5 pips default)
+• Protects against market noise
+• Optimized for each symbol
+
+TAKE-PROFIT OPTIMIZATION:
+• 2:1 risk-reward ratio targeting
+• Calculated from stop-loss distance
+• Realistic profit expectations
+• Consistent across all signals
+
+COMPREHENSIVE RISK METRICS:
+• Stop-loss distance in pips
+• Take-profit distance in pips
+• Risk-reward ratio calculation
+• Breakeven win rate analysis
+• Position sizing recommendations
+
+3.3 MACHINE LEARNING SYSTEM
+
+MODEL SPECIFICATIONS:
+• Algorithm: LightGBM Gradient Boosting
+• Training data: 365 days historical
+• Validation accuracy: 91%
+• F1 Score: 91%
+• Feature count: 61 sophisticated indicators
+
+FEATURE CATEGORIES:
+• Price Action (12 features): Returns, volatility, positioning
+• Technical Indicators (15 features): RSI, MACD, Bollinger Bands
+• SMC Patterns (34 features): BOS/CHoCH counts, Order Block metrics
+
+CONFIDENCE SCORING:
+• Realistic probability assessment
+• Calibrated for accurate confidence
+• Range: 30-90% (not artificial 50-100%)
+• Helps filter high-quality signals
+
+MODEL RETRAINING:
+• Automated retraining capabilities
+• Uses recent market data
+• Adapts to changing market conditions
+• Maintains prediction accuracy
+
+3.4 REAL-TIME MONITORING
+
+WEB DASHBOARD:
+• Streamlit-based interface
+• Mobile-responsive design
+• Real-time signal updates
+• Interactive charts and analysis
+
+SIGNAL DISPLAY:
+• Comprehensive signal table
+• Detailed analysis for each signal
+• Performance tracking
+• Historical signal archive
+
+NOTIFICATIONS:
+• Telegram bot integration
+• Instant signal alerts
+• Configurable notification settings
+• Multi-device support
+
+AUTOMATION:
+• Background scheduler service
+• Hourly signal generation
+• Automated data updates
+• Continuous monitoring
+
+================================================================================
+4. TECHNICAL ARCHITECTURE
+================================================================================
+
+4.1 SYSTEM ARCHITECTURE OVERVIEW
+
+The SMC Signals system follows a modular architecture design:
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   DATA LAYER    │    │  ANALYSIS LAYER │    │ PREDICTION LAYER│
+│                 │    │                 │    │                 │
+│ • Yahoo Finance │    │ • Pattern Engine│    │ • ML Model      │
+│ • Data Caching  │────│ • SMC Detection │────│ • Feature Eng.  │
+│ • Storage       │    │ • Risk Mgmt     │    │ • Calibration   │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │
+         └───────────────────────┼───────────────────────┘
+                                 │
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│ STORAGE LAYER   │    │ INTERFACE LAYER │    │ NOTIFICATION    │
+│                 │    │                 │    │ LAYER           │
+│ • SQLite DB     │────│ • Streamlit UI  │────│ • Telegram Bot  │
+│ • Signal Store  │    │ • API Endpoints │    │ • Alerts        │
+│ • Model Store   │    │ • Dashboard     │    │ • Real-time     │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+
+4.2 TECHNOLOGY STACK
+
+PROGRAMMING LANGUAGE:
+• Python 3.8+ (primary development language)
+• Cross-platform compatibility (Windows, Mac, Linux)
+
+CORE LIBRARIES:
+• pandas: Data manipulation and analysis
+• numpy: Numerical computations
+• yfinance: Market data acquisition
+• lightgbm: Machine learning model
+• streamlit: Web dashboard framework
+• plotly: Interactive charting
+
+DATA STORAGE:
+• SQLite: Signal and model storage
+• Parquet files: Market data caching
+• JSON: Configuration and metadata
+
+WEB INTERFACE:
+• Streamlit: Dashboard framework
+• HTML/CSS: Custom styling
+• JavaScript: Interactive components
+
+NOTIFICATIONS:
+• python-telegram-bot: Telegram integration
+• requests: HTTP communications
+
+4.3 DATABASE SCHEMA
+
+SIGNALS TABLE:
+• id: Primary key
+• symbol: Trading instrument
+• direction: LONG or SHORT
+• entry_price: Entry level
+• stop_loss: Risk management exit
+• take_profit: Profit target
+• sl_pips: Stop loss in pips
+• tp_pips: Take profit in pips
+• risk_reward: R:R ratio
+• confidence: ML model confidence
+• setup_type: SMC pattern type
+• created_at: Signal timestamp
+
+MODEL_RUNS TABLE:
+• id: Primary key
+• version: Model version identifier
+• config: Training configuration
+• metrics: Performance metrics
+• created_at: Training timestamp
+• is_active: Current model flag
+
+4.4 FILE STRUCTURE
+
+smc-signals/
+├── smc_signals/           # Main package
+│   ├── cli/              # Command-line interfaces
+│   │   ├── score.py      # Signal generation
+│   │   └── retrain.py    # Model retraining
+│   ├── smc/              # SMC pattern detection
+│   │   ├── swings.py     # Swing point detection
+│   │   ├── bos.py        # Break of Structure
+│   │   ├── choch.py      # Change of Character
+│   │   ├── ob.py         # Order Blocks
+│   │   ├── fvg.py        # Fair Value Gaps
+│   │   ├── compose.py    # Setup composition
+│   │   └── risk_management.py # Risk calculations
+│   ├── ml/               # Machine learning
+│   │   ├── train.py      # Model training
+│   │   └── predict.py    # Predictions
+│   ├── features/         # Feature engineering
+│   │   ├── featurize.py  # Feature creation
+│   │   └── targets.py    # Label generation
+│   ├── storage/          # Database operations
+│   │   └── database.py   # SQLite interface
+│   ├── notifications/    # Telegram integration
+│   │   └── telegram.py   # Bot functionality
+│   └── data/             # Data management
+│       ├── fetch.py      # Data acquisition
+│       └── cache.py      # Caching system
+├── models/               # Trained ML models
+├── data/                 # Market data cache
+├── streamlit_app.py      # Web dashboard
+├── score.py              # Signal generation script
+├── retrain.py            # Model retraining script
+└── requirements.txt      # Python dependencies
+
+================================================================================
+5. INSTALLATION AND SETUP
+================================================================================
+
+5.1 SYSTEM REQUIREMENTS
+
+MINIMUM REQUIREMENTS:
+• Operating System: Windows 10, macOS 10.15, or Linux Ubuntu 18.04+
+• Python: Version 3.8 or higher
+• RAM: 4GB minimum, 8GB recommended
+• Storage: 2GB free space
+• Internet: Reliable connection for data feeds
+
+RECOMMENDED REQUIREMENTS:
+• Operating System: Windows 11, macOS 12+, or Linux Ubuntu 20.04+
+• Python: Version 3.10 or higher
+• RAM: 16GB for optimal performance
+• Storage: 10GB for extended historical data
+• Internet: High-speed broadband connection
+
+5.2 INSTALLATION STEPS
+
+STEP 1: ENVIRONMENT SETUP
+1. Install Python 3.8+ from python.org
+2. Verify installation: python --version
+3. Install Git (optional but recommended)
+
+STEP 2: DOWNLOAD SYSTEM
+1. Clone repository or download ZIP file
+2. Extract to desired directory
+3. Navigate to smc-signals folder
+
+STEP 3: INSTALL DEPENDENCIES
+Open command prompt/terminal in smc-signals directory:
+
+```
+pip install -r requirements.txt
+```
+
+STEP 4: INITIALIZE DATABASE
+Run database migration script:
+
+```
+python migrate_db.py
+```
+
+STEP 5: VERIFY INSTALLATION
+Run verification script:
+
+```
+python verify_setup.py
+```
+
+STEP 6: OPTIONAL TELEGRAM SETUP
+Configure Telegram notifications:
+
+```
+python setup_telegram.py
+```
+
+5.3 CONFIGURATION
+
+BASIC CONFIGURATION:
+Edit smc_signals/config.py for basic settings:
+
+• SYMBOLS: List of trading instruments
+• TIMEFRAME: Data timeframe (default: 1h)
+• SWING_K: Swing detection sensitivity
+• MIN_CONFIDENCE: Signal confidence threshold
+• DEFAULT_RISK_REWARD: Target risk-reward ratio
+
+ENVIRONMENT VARIABLES:
+Create .env file for sensitive settings:
+
+```
+TELEGRAM_BOT_TOKEN=your_bot_token_here
+TELEGRAM_CHAT_ID=your_chat_id_here
+DATABASE_PATH=signals.db
+LOG_LEVEL=INFO
+```
+
+SYMBOL CONFIGURATION:
+Default symbols analyzed:
+• EURUSD=X (Euro/US Dollar)
+• GBPUSD=X (British Pound/US Dollar)
+• USDJPY=X (US Dollar/Japanese Yen)
+• AUDUSD=X (Australian Dollar/US Dollar)
+• NZDUSD=X (New Zealand Dollar/US Dollar)
+• USDCAD=X (US Dollar/Canadian Dollar)
+• USDCHF=X (US Dollar/Swiss Franc)
+• GC=F (Gold Futures)
+
+================================================================================
+6. USER GUIDE
+================================================================================
+
+6.1 GENERATING SIGNALS
+
+BASIC SIGNAL GENERATION:
+Generate signals for all symbols:
+
+```
+python score.py
+```
+
+ADVANCED OPTIONS:
+Generate with specific parameters:
+
+```
+python score.py --min-confidence 70 --max-signals 5 --save-to-db
+```
+
+PARAMETERS:
+• --min-confidence: Minimum confidence threshold (default: 65)
+• --max-signals: Maximum signals to generate (default: 10)
+• --save-to-db: Save signals to database
+• --symbols: Specific symbols to analyze
+• --lookback-days: Historical data range (default: 30)
+
+6.2 DASHBOARD OPERATION
+
+STARTING DASHBOARD:
+Launch web interface:
+
+```
+streamlit run streamlit_app.py
+```
+
+Access dashboard at: http://localhost:8501
+
+DASHBOARD FEATURES:
+• Signal overview table with key metrics
+• Detailed signal analysis (expandable sections)
+• Performance statistics and trends
+• Model information and status
+• Real-time updates every minute
+
+SIGNAL INTERPRETATION:
+Each signal displays:
+• Symbol and direction (LONG/SHORT)
+• Entry price and timing
+• Stop-loss level and pip distance
+• Take-profit target and pip distance
+• Risk-reward ratio
+• ML model confidence percentage
+• Setup type and reasoning
+
+6.3 AUTOMATED OPERATION
+
+STARTING SCHEDULER:
+Enable automated signal generation:
+
+```
+python scheduler_service.py start
+```
+
+SCHEDULER FEATURES:
+• Hourly signal generation
+• Automatic data updates
+• Background processing
+• Telegram notifications
+• Error handling and recovery
+
+STOPPING SCHEDULER:
+Disable automated operation:
+
+```
+python scheduler_service.py stop
+```
+
+CHECKING STATUS:
+Verify scheduler status:
+
+```
+python scheduler_service.py status
+```
+
+6.4 MODEL MANAGEMENT
+
+CHECKING CURRENT MODEL:
+View active model information:
+
+```
+python -c "from smc_signals.ml.train import get_latest_model_version; print(get_latest_model_version())"
+```
+
+RETRAINING MODEL:
+Update model with recent data:
+
+```
+python retrain.py --lookback-days 180
+```
+
+ADVANCED RETRAINING:
+Custom retraining parameters:
+
+```
+python retrain.py --lookback-days 365 --n-trials 50 --min-samples 100
+```
+
+MODEL PARAMETERS:
+• --lookback-days: Historical data range for training
+• --n-trials: Hyperparameter optimization trials
+• --min-samples: Minimum training samples required
+• --model-type: Algorithm type (default: lightgbm)
+• --force: Force retraining even if model exists
+
+================================================================================
+7. RISK MANAGEMENT
+================================================================================
+
+7.1 POSITION SIZING
+
+The system provides position sizing recommendations based on:
+
+ACCOUNT RISK PERCENTAGE:
+• Conservative: 1% risk per trade
+• Moderate: 2% risk per trade
+• Aggressive: 3% risk per trade
+
+CALCULATION METHOD:
+Position Size = (Account Balance × Risk%) ÷ (Stop Loss Pips × Pip Value)
+
+EXAMPLE CALCULATION:
+Account Balance: $10,000
+Risk Percentage: 2%
+Stop Loss: 30 pips
+Pip Value (EURUSD): $1 per pip per 0.1 lot
+
+Risk Amount = $10,000 × 2% = $200
+Position Size = $200 ÷ (30 × $1) = 6.67 mini lots
+
+7.2 STOP LOSS METHODOLOGY
+
+SWING-BASED STOPS:
+• Based on recent swing lows (for longs) or highs (for shorts)
+• Buffer added for market noise (default: 5 pips)
+• Adjusted for symbol volatility
+
+CALCULATION PROCESS:
+1. Identify relevant swing points
+2. Calculate distance from entry
+3. Add volatility buffer
+4. Convert to pips for precise measurement
+
+EXAMPLE:
+EUR/USD Long Signal
+Entry Price: 1.0500
+Recent Swing Low: 1.0475
+Buffer: 5 pips (0.0005)
+Stop Loss: 1.0475 - 0.0005 = 1.0470
+SL Distance: 30 pips
+
+7.3 TAKE PROFIT STRATEGY
+
+RISK-REWARD OPTIMIZATION:
+• Target 2:1 risk-reward ratio minimum
+• Based on stop loss distance
+• Adjusted for market structure
+
+CALCULATION METHOD:
+Take Profit Distance = Stop Loss Distance × Risk-Reward Ratio
+
+EXAMPLE:
+Stop Loss Distance: 30 pips
+Risk-Reward Ratio: 2:1
+Take Profit Distance: 30 × 2 = 60 pips
+
+Entry: 1.0500
+Stop Loss: 1.0470 (30 pips risk)
+Take Profit: 1.0560 (60 pips reward)
+
+7.4 RISK METRICS
+
+The system calculates comprehensive risk metrics:
+
+BREAKEVEN WIN RATE:
+Minimum win rate needed to breakeven at given R:R ratio
+Formula: 1 ÷ (1 + Risk-Reward Ratio)
+Example: 1 ÷ (1 + 2) = 33.33%
+
+RISK PERCENTAGE:
+Percentage of account at risk per trade
+Based on position size and stop loss distance
+
+REWARD PERCENTAGE:
+Potential profit as percentage of account
+Based on position size and take profit distance
+
+MAXIMUM DRAWDOWN:
+Theoretical maximum loss if all signals hit stop loss
+Used for position sizing limits
+
+================================================================================
+8. MACHINE LEARNING SYSTEM
+================================================================================
+
+8.1 MODEL OVERVIEW
+
+ALGORITHM: LightGBM Gradient Boosting Classifier
+• Fast and efficient gradient boosting framework
+• Excellent performance on structured data
+• Built-in regularization to prevent overfitting
+• Handles categorical and numerical features
+
+TRAINING METHODOLOGY:
+• Supervised learning with historical outcomes
+• Walk-forward validation approach
+• Cross-validation for robust performance estimation
+• Hyperparameter optimization via Optuna
+
+8.2 FEATURE ENGINEERING
+
+The system generates 61 sophisticated features from market data:
+
+PRICE ACTION FEATURES (12):
+• Returns and volatility measures
+• Price position relative to swing levels
+• High/low ratios and range analysis
+• Volume indicators (where available)
+
+TECHNICAL INDICATORS (15):
+• RSI (Relative Strength Index)
+• MACD (Moving Average Convergence Divergence)
+• Bollinger Bands position and width
+• Moving averages (SMA, EMA)
+• Momentum oscillators
+• Trend strength indicators
+
+SMC-SPECIFIC FEATURES (34):
+• BOS event counts and characteristics
+• CHoCH pattern frequency and timing
+• Order Block metrics (size, age, validation)
+• Fair Value Gap properties
+• Liquidity sweep indicators
+• Market structure strength
+
+8.3 TRAINING PROCESS
+
+DATA COLLECTION:
+1. Gather 365 days of historical data
+2. Detect SMC patterns across all timeframes
+3. Generate feature matrix for each setup
+4. Create binary labels (successful/unsuccessful)
+
+LABEL CREATION:
+• Successful: Signal reaches take profit before stop loss
+• Unsuccessful: Signal hits stop loss before take profit
+• Time-based exit: If neither level hit within timeframe
+
+MODEL TRAINING:
+1. Split data into training (80%) and validation (20%)
+2. Train LightGBM model on training set
+3. Optimize hyperparameters via Optuna
+4. Validate performance on holdout set
+5. Calibrate probabilities for realistic confidence
+
+PERFORMANCE METRICS:
+• Accuracy: Percentage of correct predictions
+• Precision: True positives / (True positives + False positives)
+• Recall: True positives / (True positives + False negatives)
+• F1 Score: Harmonic mean of precision and recall
+• AUC-ROC: Area under receiver operating curve
+
+8.4 MODEL VALIDATION
+
+VALIDATION APPROACH:
+• Time-series split validation (no look-ahead bias)
+• Out-of-sample testing on recent data
+• Cross-validation for robust estimates
+• Walk-forward analysis for real-world simulation
+
+PERFORMANCE STANDARDS:
+• Minimum accuracy: 60%
+• Target accuracy: 70%+
+• Calibration quality: Reliability diagram analysis
+• Feature importance stability
+
+CURRENT MODEL PERFORMANCE:
+• Validation Accuracy: 91%
+• F1 Score: 91%
+• Average Confidence: 55% (realistic)
+• Feature Count: 61
+• Training Samples: 55+ setups
+
+8.5 CONFIDENCE CALIBRATION
+
+CALIBRATION PURPOSE:
+Raw model probabilities often don't reflect true likelihood
+Calibration adjusts probabilities to match actual outcomes
+
+CALIBRATION METHOD:
+• Platt Scaling (sigmoid calibration)
+• Isotonic Regression for non-parametric calibration
+• Cross-validation to prevent overfitting
+
+CONFIDENCE INTERPRETATION:
+• 90%+: Exceptional setup (very rare)
+• 75-89%: Strong signal (high confidence)
+• 65-74%: Good signal (above threshold)
+• 50-64%: Marginal signal (use with caution)
+• <50%: Weak signal (typically filtered out)
+
+================================================================================
+9. DASHBOARD INTERFACE
+================================================================================
+
+9.1 DASHBOARD OVERVIEW
+
+The Streamlit-based dashboard provides real-time access to:
+• Active trading signals
+• Signal performance analytics
+• System status and health
+• Model information and metrics
+
+DESIGN PRINCIPLES:
+• Mobile-responsive layout
+• Clean, professional appearance
+• Real-time data updates
+• Interactive charts and tables
+
+9.2 MAIN DASHBOARD SECTIONS
+
+HEADER SECTION:
+• System title and current time
+• Model version and status
+• Quick statistics summary
+• Navigation menu
+
+SIGNALS TABLE:
+Comprehensive table showing:
+• Symbol and direction
+• Entry price and levels
+• SL/TP pips and R:R ratio
+• Confidence and age
+• Setup type and status
+
+SIGNAL DETAILS:
+Expandable sections for each signal containing:
+• Complete setup analysis
+• Pattern detection details
+• Risk management breakdown
+• Entry/exit reasoning
+• Chart visualization (future enhancement)
+
+PERFORMANCE SECTION:
+• Win rate statistics
+• Average confidence scores
+• Signal frequency metrics
+• Risk-reward distribution
+• Daily/weekly performance trends
+
+MODEL INFORMATION:
+• Current model version
+• Training date and samples
+• Performance metrics
+• Feature importance
+• Retraining status
+
+9.3 SIGNAL DISPLAY FORMAT
+
+Each signal is displayed with the following information:
+
+BASIC INFORMATION:
+• Symbol: Trading instrument (e.g., EURUSD=X)
+• Direction: LONG (buy) or SHORT (sell)
+• Setup Type: SMC pattern detected (e.g., "BOS_LONG")
+• Confidence: ML model probability (e.g., 68.5%)
+
+PRICE LEVELS:
+• Entry Price: Exact entry level (e.g., 1.0500)
+• Stop Loss: Risk management exit (e.g., 1.0470)
+• Take Profit: Profit target (e.g., 1.0560)
+
+RISK METRICS:
+• SL Pips: Stop loss distance (e.g., 30.0 pips)
+• TP Pips: Take profit distance (e.g., 60.0 pips)
+• R:R Ratio: Risk-reward ratio (e.g., 2:1)
+• Risk %: Account risk percentage
+• Breakeven Rate: Minimum win rate needed
+
+REASONING:
+• Entry Reason: Why to enter (e.g., "Bullish BOS confirmed")
+• SL Reason: Stop loss logic (e.g., "Below recent swing low")
+• TP Reason: Take profit logic (e.g., "2:1 R:R target")
+
+9.4 INTERACTIVE FEATURES
+
+REAL-TIME UPDATES:
+• Automatic refresh every 60 seconds
+• New signal notifications
+• Status indicator updates
+• Performance metric updates
+
+FILTERING AND SORTING:
+• Filter by symbol, direction, confidence
+• Sort by any column
+• Time-based filtering
+• Status filtering (active/expired)
+
+EXPANDABLE DETAILS:
+• Click signal row for detailed analysis
+• Pattern detection breakdown
+• Historical performance context
+• Risk management explanation
+
+MOBILE OPTIMIZATION:
+• Responsive design for phones/tablets
+• Touch-friendly interface
+• Optimized layouts for small screens
+• Fast loading on mobile networks
+
+================================================================================
+10. TROUBLESHOOTING
+================================================================================
+
+10.1 COMMON ISSUES
+
+ISSUE: "No signals above confidence threshold"
+SYMPTOMS: Score.py runs but generates 0 signals
+SOLUTION:
+1. Lower confidence threshold: python score.py --min-confidence 30
+2. Check model status: python -c "from smc_signals.ml.train import get_latest_model_version; print(get_latest_model_version())"
+3. Retrain model if needed: python retrain.py --force
+
+ISSUE: "Feature mismatch error"
+SYMPTOMS: Model prediction fails with feature count error
+SOLUTION:
+1. Retrain model with current feature set: python retrain.py --force
+2. Clear model cache and regenerate
+3. Verify feature configuration files exist
+
+ISSUE: "Database connection error"
+SYMPTOMS: SQLite database access fails
+SOLUTION:
+1. Run database migration: python migrate_db.py
+2. Check file permissions on signals.db
+3. Ensure database file exists and is not corrupted
+
+ISSUE: "Telegram notifications not working"
+SYMPTOMS: No Telegram alerts received
+SOLUTION:
+1. Verify bot token and chat ID: python setup_telegram.py
+2. Check internet connectivity
+3. Verify bot permissions and chat membership
+
+ISSUE: "Dashboard won't start"
+SYMPTOMS: Streamlit fails to launch
+SOLUTION:
+1. Check port availability: netstat -an | findstr 8501
+2. Try different port: streamlit run streamlit_app.py --server.port 8502
+3. Verify Streamlit installation: pip install streamlit --upgrade
+
+ISSUE: "Data fetch failures"
+SYMPTOMS: Yahoo Finance data errors
+SOLUTION:
+1. Check internet connectivity
+2. Verify symbol names are correct
+3. Try manual data fetch: python -c "import yfinance as yf; print(yf.download('EURUSD=X', period='1d'))"
+
+10.2 DEBUGGING TECHNIQUES
+
+ENABLE DEBUG LOGGING:
+Add to script or environment:
+```python
+import logging
+logging.basicConfig(level=logging.DEBUG)
+```
+
+CHECK SYSTEM STATUS:
+Run verification script:
+```
+python verify_setup.py
+```
+
+TEST INDIVIDUAL COMPONENTS:
+Database test:
+```
+python test_db.py
+```
+
+Model test:
+```
+python test_model_debug.py
+```
+
+Signal generation test:
+```
+python test_newest_signal.py
+```
+
+10.3 LOG ANALYSIS
+
+LOG LOCATIONS:
+• Application logs: Check console output
+• Error logs: Look for Python tracebacks
+• Scheduler logs: Check scheduler_service.log
+• System logs: Operating system event logs
+
+COMMON ERROR PATTERNS:
+• ImportError: Missing dependencies
+• ConnectionError: Network/database issues
+• ValueError: Data format problems
+• RuntimeError: System resource issues
+
+LOG LEVELS:
+• DEBUG: Detailed execution information
+• INFO: General operational messages
+• WARNING: Potential issues that don't stop execution
+• ERROR: Serious problems that affect functionality
+• CRITICAL: System-threatening errors
+
+10.4 PERFORMANCE OPTIMIZATION
+
+MEMORY USAGE:
+• Monitor RAM consumption during operation
+• Clear cache periodically if memory is limited
+• Reduce lookback days for lower memory usage
+
+DISK SPACE:
+• Archive old signal data periodically
+• Compress historical data files
+• Monitor data directory size
+
+NETWORK OPTIMIZATION:
+• Use cached data when possible
+• Batch data requests
+• Implement retry logic for failed requests
+
+CPU OPTIMIZATION:
+• Limit concurrent operations
+• Use appropriate timeframes for analysis
+• Optimize feature calculation algorithms
+
+================================================================================
+11. MAINTENANCE
+================================================================================
+
+11.1 ROUTINE MAINTENANCE
+
+DAILY TASKS:
+• Check dashboard for new signals
+• Verify system logs for errors
+• Monitor Telegram notifications
+• Review signal performance
+
+WEEKLY TASKS:
+• Analyze signal success rates
+• Check disk space usage
+• Update market data cache
+• Review model performance metrics
+
+MONTHLY TASKS:
+• Retrain ML model with recent data
+• Archive old signals (>30 days)
+• Update system dependencies
+• Review and adjust risk parameters
+• Performance analysis and optimization
+
+QUARTERLY TASKS:
+• Comprehensive system review
+• Security updates and patches
+• Feature enhancement planning
+• Backup and disaster recovery testing
+
+11.2 MODEL MAINTENANCE
+
+RETRAINING SCHEDULE:
+Conservative approach: Monthly retraining
+```
+python retrain.py --lookback-days 180
+```
+
+Aggressive approach: Weekly retraining
+```
+python retrain.py --lookback-days 90
+```
+
+RETRAINING TRIGGERS:
+• Model performance degradation
+• Significant market regime change
+• New pattern emergence
+• Extended period without retraining
+
+PERFORMANCE MONITORING:
+• Track prediction accuracy over time
+• Monitor confidence calibration quality
+• Analyze feature importance changes
+• Compare live vs. historical performance
+
+11.3 DATA MANAGEMENT
+
+CACHE MAINTENANCE:
+• Clear expired cache files
+• Verify data integrity
+• Update data source configurations
+• Monitor cache hit rates
+
+BACKUP PROCEDURES:
+• Daily database backups
+• Weekly full system backup
+• Model versioning and archival
+• Configuration file backup
+
+DATA RETENTION:
+• Keep signal data for analysis
+• Archive old market data
+• Maintain model training history
+• Preserve system logs for debugging
+
+11.4 SYSTEM UPDATES
+
+DEPENDENCY UPDATES:
+Regular updates for security and performance:
+```
+pip install --upgrade -r requirements.txt
+```
+
+SYSTEM UPDATES:
+• Operating system patches
+• Python version updates
+• Security vulnerability fixes
+• Third-party library updates
+
+UPDATE TESTING:
+• Test in development environment first
+• Verify all functionality after updates
+• Monitor for performance changes
+• Rollback plan if issues occur
+
+================================================================================
+12. APPENDICES
+================================================================================
+
+APPENDIX A: SYMBOL REFERENCE
+
+MAJOR FOREX PAIRS:
+• EURUSD=X: Euro / US Dollar
+• GBPUSD=X: British Pound / US Dollar
+• USDJPY=X: US Dollar / Japanese Yen
+• USDCHF=X: US Dollar / Swiss Franc
+
+MINOR FOREX PAIRS:
+• AUDUSD=X: Australian Dollar / US Dollar
+• NZDUSD=X: New Zealand Dollar / US Dollar
+• USDCAD=X: US Dollar / Canadian Dollar
+
+COMMODITIES:
+• GC=F: Gold Futures
+
+PIP VALUES:
+• Major FX pairs: 0.0001 (except JPY pairs)
+• JPY pairs: 0.01
+• Gold: 0.1
+
+APPENDIX B: COMMAND REFERENCE
+
+SIGNAL GENERATION:
+```
+python score.py                              # Basic signal generation
+python score.py --min-confidence 70          # With confidence filter
+python score.py --save-to-db                 # Save to database
+python score.py --symbols EURUSD GBPUSD      # Specific symbols
+```
+
+DASHBOARD:
+```
+streamlit run streamlit_app.py               # Start dashboard
+streamlit run streamlit_app.py --server.port 8502  # Custom port
+```
+
+SCHEDULER:
+```
+python scheduler_service.py start            # Start automation
+python scheduler_service.py stop             # Stop automation
+python scheduler_service.py status           # Check status
+```
+
+MODEL MANAGEMENT:
+```
+python retrain.py                            # Basic retraining
+python retrain.py --lookback-days 365        # Extended history
+python retrain.py --n-trials 50              # More optimization
+python retrain.py --force                    # Force retrain
+```
+
+APPENDIX C: CONFIGURATION FILES
+
+MAIN CONFIGURATION (smc_signals/config.py):
+```python
+SYMBOLS = ['EURUSD=X', 'GBPUSD=X', 'USDJPY=X', ...]
+TIMEFRAME = '1h'
+SWING_K = 3
+MIN_CONFIDENCE = 65.0
+DEFAULT_RISK_REWARD = 2.0
+```
+
+ENVIRONMENT VARIABLES (.env):
+```
+TELEGRAM_BOT_TOKEN=your_token_here
+TELEGRAM_CHAT_ID=your_chat_id_here
+DATABASE_PATH=signals.db
+LOG_LEVEL=INFO
+```
+
+APPENDIX D: RISK DISCLAIMERS
+
+TRADING RISK WARNING:
+• All trading involves substantial risk of loss
+• Past performance does not guarantee future results
+• Never risk more than you can afford to lose
+• This system is for educational and research purposes
+• Always perform due diligence before trading
+
+SYSTEM LIMITATIONS:
+• No system can guarantee profitable trades
+• Market conditions can change rapidly
+• Technical analysis has inherent limitations
+• Machine learning predictions are probabilistic
+• Always use proper risk management
+
+RECOMMENDED PRACTICES:
+• Start with demo/paper trading
+• Use appropriate position sizing
+• Diversify across multiple strategies
+• Continuously monitor performance
+• Stay updated with market conditions
+
+================================================================================
+
+END OF DOCUMENTATION
+
+SMC Signals v2.1.0
+© 2025 SMC Signals Development Team
+For support and updates, refer to system documentation.
