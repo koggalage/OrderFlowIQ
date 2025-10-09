@@ -15,13 +15,12 @@ def signal_handler(signum, frame):
     """Handle Ctrl+C gracefully"""
     print(f"\n🛑 Received signal {signum}, shutting down services...")
     
-    # Stop scheduler service
+    # Stop scalp scheduler service
     try:
-        subprocess.run([sys.executable, "scheduler_service.py", "stop"], 
-                      cwd=os.getcwd(), timeout=10)
-        print("✅ Scheduler service stopped")
+        # Scalp scheduler doesn't have a stop command, just terminate
+        print("✅ Scalp scheduler service will be terminated")
     except:
-        print("⚠️ Could not stop scheduler service cleanly")
+        print("⚠️ Could not stop scalp scheduler service cleanly")
     
     sys.exit(0)
 
@@ -39,10 +38,10 @@ def main():
     
     print(f"📁 Working directory: {os.getcwd()}")
     
-    # Start scheduler service in background
-    print("🔄 Starting scheduler service...")
+    # Start scalp scheduler service in background
+    print("🔄 Starting scalp scheduler service...")
     scheduler_process = subprocess.Popen(
-        [sys.executable, "scheduler_service.py", "start"],
+        [sys.executable, "scalp_scheduler.py"],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True
@@ -51,12 +50,12 @@ def main():
     # Give scheduler time to start
     time.sleep(3)
     
-    # Check if scheduler started successfully
+    # Check if scalp scheduler started successfully
     if scheduler_process.poll() is None:
-        print("✅ Scheduler service started successfully")
+        print("✅ Scalp scheduler service started successfully")
     else:
         stdout, stderr = scheduler_process.communicate()
-        print(f"❌ Scheduler failed to start:")
+        print(f"❌ Scalp scheduler failed to start:")
         print(f"STDOUT: {stdout}")
         print(f"STDERR: {stderr}")
         return 1

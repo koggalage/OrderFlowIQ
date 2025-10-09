@@ -111,7 +111,8 @@ def generate_signals(
     model_version: str | None = None,
     save_to_db: bool = False,
     output_file: Path | None = None,
-    quiet: bool = False
+    quiet: bool = False,
+    signal_type: str = "swing"
 ) -> list[dict]:
     """Generate trading signals.
     
@@ -123,6 +124,11 @@ def generate_signals(
         model_version: Model version to use
         save_to_db: Save signals to database
         output_file: Output file path
+        quiet: Suppress output
+        signal_type: Type of signal ('swing' or 'scalp')
+    
+    Returns:
+        List of generated signals
         quiet: Suppress logging
         
     Returns:
@@ -431,7 +437,7 @@ def generate_signals(
     # Limit number of signals
     final_signals = ranked_signals[:max_signals]
     
-    # Add timestamp in Singapore timezone
+    # Add timestamp in Singapore timezone and signal type
     singapore_tz = pytz.timezone('Asia/Singapore')
     current_time = datetime.now(singapore_tz)
     
@@ -439,6 +445,8 @@ def generate_signals(
         signal["generated_at"] = current_time.isoformat()
         signal["generated_at_utc"] = datetime.now().isoformat()
         signal["timezone"] = "Asia/Singapore"
+        signal["signal_type"] = signal_type
+        signal["timeframe"] = signal.get("timeframe", "15m")  # Default to 15m for SWING
     
     # Create summary
     summary = create_signal_summary(final_signals)

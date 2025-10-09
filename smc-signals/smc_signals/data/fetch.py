@@ -1,4 +1,4 @@
-"""Data fetching from yfinance with caching."""
+"""Data fetching from multiple sources with caching."""
 
 from datetime import datetime, timedelta
 from typing import Optional
@@ -15,6 +15,7 @@ from smc_signals.data.ohlcv_schema import (
     add_technical_indicators,
     ensure_timezone_aware,
     normalize_yfinance_data,
+    resample_ohlcv,
 )
 from smc_signals.utils.logging import get_logger
 
@@ -68,6 +69,39 @@ def fetch_yfinance_data(
     except Exception as e:
         logger.error(f"Failed to fetch data for {symbol}: {e}")
         raise ValueError(f"Data fetch failed: {e}")
+
+
+def reconstruct_4h_from_1h(symbol: str, lookback_days: int) -> pd.DataFrame:
+    """Reconstruct 4h data from 1h data when direct 4h fetching fails.
+    
+    Args:
+        symbol: Trading symbol
+        lookback_days: Days of historical data needed
+        
+    Returns:
+        4h OHLCV DataFrame reconstructed from 1h data
+    """
+    try:
+        logger.info(f"Reconstructing 4h data from 1h for {symbol}")
+        
+        # Load 1h data with extra buffer for reconstruction
+        data_1h = load_ohlcv_direct(symbol, '1h', lookback_days + 2)
+        
+        if data_1h.empty:
+            raise ValueError(f"No 1h data available for {symbol} reconstruction")
+        
+        # Resample to 4h
+        data_4h = resample_ohlcv(data_1h, '4H')
+        
+        if data_4h.empty:
+            raise ValueError(f"4h reconstruction failed for {symbol}")
+        
+        logger.info(f"Successfully reconstructed {len(data_4h)} bars of 4h data from 1h")
+        return data_4h
+        
+    except Exception as e:
+        logger.error(f"4h reconstruction failed for {symbol}: {e}")
+        raise
 
 
 def map_timeframe_to_yfinance(timeframe: str) -> str:
@@ -125,13 +159,13 @@ def should_refresh_cache(
     return age > pd.Timedelta(hours=max_age_hours)
 
 
-def load_ohlcv(
+def load_ohlcv_direct(
     symbol: str,
     interval: str,
     lookback_days: int,
     force_refresh: bool = False
 ) -> pd.DataFrame:
-    """Load OHLCV data with caching.
+    """Load OHLCV data directly with caching (internal function).
     
     Args:
         symbol: Trading symbol
@@ -160,23 +194,34 @@ def load_ohlcv(
     
     # Need to fetch new data
     try:
-        # Map interval format
-        yf_interval = map_timeframe_to_yfinance(interval)
+        # Calculate start date with buffer
+        settings = get_settings()
+        data_source = settings.data_source.lower()
         
-        # Calculate start date with some buffer
-        # Yahoo Finance API limits: 730 days for hourly data, 55 days for intraday
-        if interval in ['15m', '5m', '1m']:
-            max_days = 55
+        if data_source == "oanda":
+            # OANDA doesn't have the same limits as yfinance
+            actual_lookback = lookback_days
         else:
-            # For hourly and daily data, respect Yahoo Finance 730-day limit
-            max_days = min(lookback_days + 7, 725)  # Leave some buffer
-        actual_lookback = min(lookback_days, max_days)
+            # Yahoo Finance API limits: 730 days for hourly data, 55 days for intraday
+            if interval in ['15m', '5m', '1m']:
+                max_days = 55
+            else:
+                # For hourly and daily data, respect Yahoo Finance 730-day limit
+                max_days = min(lookback_days + 7, 725)  # Leave some buffer
+            actual_lookback = min(lookback_days, max_days)
+        
         start_date = datetime.now() - timedelta(days=actual_lookback)
         
-        logger.info(f"Fetching {symbol} {interval} with {actual_lookback} days lookback")
+        logger.info(f"Fetching {symbol} {interval} from {data_source} with {actual_lookback} days lookback")
         
-        # Fetch data
-        df_new = fetch_yfinance_data(symbol, yf_interval, start_date)
+        # Use unified data fetching
+        from smc_signals.data.unified_fetch import fetch_unified_data
+        df_new = fetch_unified_data(
+            symbol=symbol,
+            interval=interval,
+            start_date=start_date,
+            lookback_days=actual_lookback
+        )
         
         if df_new.empty:
             # Try to use cached data if available
@@ -217,6 +262,45 @@ def load_ohlcv(
         raise
 
 
+def load_ohlcv(
+    symbol: str,
+    interval: str,
+    lookback_days: int,
+    force_refresh: bool = False
+) -> pd.DataFrame:
+    """Load OHLCV data with caching and 4h reconstruction fallback.
+    
+    Args:
+        symbol: Trading symbol
+        interval: Time interval
+        lookback_days: Days of historical data
+        force_refresh: Force refresh from source
+        
+    Returns:
+        OHLCV DataFrame with technical indicators
+    """
+    # Special handling for 4h interval due to yfinance issues
+    if interval == '4h':
+        try:
+            # First try direct 4h fetch
+            return load_ohlcv_direct(symbol, interval, lookback_days, force_refresh)
+        except Exception as e:
+            # Log the direct 4h error
+            logger.warning(f"Direct 4h fetch failed for {symbol}: {e}")
+            
+            # Check if error message indicates price reconstruction issue
+            error_msg = str(e).lower()
+            if 'price reconstruct' in error_msg or 'not implemented' in error_msg:
+                logger.info(f"Using 4h reconstruction fallback for {symbol}")
+                return reconstruct_4h_from_1h(symbol, lookback_days)
+            else:
+                # Re-raise if it's a different error
+                raise
+    
+    # For all other intervals, use direct loading
+    return load_ohlcv_direct(symbol, interval, lookback_days, force_refresh)
+
+
 def load_multiple_symbols(
     symbols: list[str],
     interval: str,
@@ -240,6 +324,7 @@ def load_multiple_symbols(
         try:
             df = load_ohlcv(symbol, interval, lookback_days, force_refresh)
             results[symbol] = df
+            logger.info(f"Successfully loaded {symbol} {interval} data with 4h fallback support")
             
         except Exception as e:
             logger.error(f"Failed to load {symbol}: {e}")
@@ -258,15 +343,8 @@ def get_latest_price(symbol: str) -> Optional[float]:
         Latest price or None if unavailable
     """
     try:
-        ticker = yf.Ticker(symbol)
-        info = ticker.info
-        
-        # Try different price fields
-        for price_field in ["regularMarketPrice", "currentPrice", "previousClose"]:
-            if price_field in info and info[price_field] is not None:
-                return float(info[price_field])
-        
-        return None
+        from smc_signals.data.unified_fetch import get_latest_price_unified
+        return get_latest_price_unified(symbol)
         
     except Exception as e:
         logger.error(f"Failed to get latest price for {symbol}: {e}")

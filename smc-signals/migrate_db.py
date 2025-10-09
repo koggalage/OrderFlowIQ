@@ -29,7 +29,13 @@ def migrate_database():
         ("reward_percentage", "REAL DEFAULT 0"),
         ("entry_reason", "TEXT DEFAULT ''"),
         ("sl_reason", "TEXT DEFAULT ''"),
-        ("tp_reason", "TEXT DEFAULT ''")
+        ("tp_reason", "TEXT DEFAULT ''"),
+        # SCALP pipeline columns
+        ("signal_type", "TEXT DEFAULT 'SWING'"),
+        ("timeframe", "TEXT DEFAULT '15min'"),
+        ("pattern", "TEXT DEFAULT ''"),
+        ("valid_until", "TIMESTAMP"),
+        ("setup_index", "INTEGER DEFAULT 0")
     ]
     
     # Add missing columns

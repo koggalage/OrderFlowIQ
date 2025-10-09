@@ -154,9 +154,9 @@ def enhanced_long_stop_loss(
     # Calculate pip distance
     sl_pips = calculate_pips(symbol, entry_price, stop_loss)
     
-    # Ensure minimum and maximum pip distances
-    min_pips = 10 if 'JPY' not in symbol else 5
-    max_pips = 100 if 'JPY' not in symbol else 50
+    # Ensure minimum and maximum pip distances (increased for better SL breathing room)
+    min_pips = 25 if 'JPY' not in symbol else 15  # Increased from 10/5 to 25/15
+    max_pips = 150 if 'JPY' not in symbol else 75  # Increased from 100/50 to 150/75
     
     if sl_pips < min_pips:
         stop_loss = entry_price - (min_pips * pip_value)
@@ -205,9 +205,9 @@ def enhanced_short_stop_loss(
     # Calculate pip distance
     sl_pips = calculate_pips(symbol, entry_price, stop_loss)
     
-    # Ensure minimum and maximum pip distances
-    min_pips = 10 if 'JPY' not in symbol else 5
-    max_pips = 100 if 'JPY' not in symbol else 50
+    # Ensure minimum and maximum pip distances (increased for better SL breathing room)
+    min_pips = 25 if 'JPY' not in symbol else 15  # Increased from 10/5 to 25/15
+    max_pips = 150 if 'JPY' not in symbol else 75  # Increased from 100/50 to 150/75
     
     if sl_pips < min_pips:
         stop_loss = entry_price + (min_pips * pip_value)

@@ -31,14 +31,38 @@ class Settings(BaseSettings):
         return [s.strip() for s in self.symbols_str.split(',') if s.strip()]
     
     # Data configuration
-    timeframe: str = Field(default="1h", description="Chart timeframe")
-    lookback_days: int = Field(default=600, description="Days of historical data (1.6 years, safe API limit)")
-    horizon_bars: int = Field(default=24, description="Bars to evaluate for labels")
+    data_source: str = Field(default="oanda", description="Data source: 'yfinance' or 'oanda'")
+    timeframe: str = Field(default="5m", description="Chart timeframe (5m for scalping)")
+    lookback_days: int = Field(default=30, description="Days of historical data (30 days for scalping)")
+    horizon_bars: int = Field(default=6, description="Bars to evaluate for labels (30 minutes for scalping)")
+    
+    # OANDA API configuration
+    oanda_account_id: str = Field(default="", description="OANDA account ID")
+    oanda_api_key: str = Field(default="", description="OANDA API key")
+    oanda_base_url: str = Field(default="https://api-fxpractice.oanda.com", description="OANDA API base URL")
+    
+    # Auto-trading configuration
+    auto_trading_enabled: bool = Field(default=True, description="Enable automatic trading for SCALP signals")
+    trading_sl_pips: int = Field(default=12, description="Stop loss in pips for scalping (tight stops)")
+    trading_tp_pips: int = Field(default=18, description="Take profit in pips for scalping (quick targets)")
+    trading_risk_percent: float = Field(default=0.5, description="Risk percentage of balance per scalp trade (smaller size)")
+    min_signal_confidence: float = Field(default=0.70, description="Minimum signal confidence for trading (70% for quality)")
+    trading_bot_token: str = Field(default="", description="Telegram bot token for trading confirmations")
+    trading_chat_id: str = Field(default="", description="Chat ID for trading confirmations")
     
     # Risk management parameters
     atr_mult_sl: float = Field(default=1.0, description="ATR multiplier for stop loss")
     rr_targets_str: str = Field(default="1.5,2.0", description="Comma-separated risk-reward targets")
     min_confidence: float = Field(default=0.65, description="Minimum signal confidence")
+    
+    # SCALP pipeline settings
+    scalp_enabled: bool = Field(default=True, description="Enable SCALP signal detection")
+    scalp_min_confidence: float = Field(default=0.65, description="Minimum confidence for SCALP signals")
+    
+    @property
+    def min_confidence_threshold(self) -> float:
+        """Get minimum confidence threshold (unified for both pipelines)."""
+        return self.min_confidence
     
     @property
     def rr_targets(self) -> List[float]:
@@ -58,18 +82,26 @@ class Settings(BaseSettings):
     # Timezone and sessions
     tz: str = Field(default="Asia/Singapore", description="Timezone for market sessions")
     
-    # ML hyperparameters
-    n_estimators: int = Field(default=100, description="Number of trees in ensemble")
-    max_depth: int = Field(default=6, description="Maximum tree depth")
-    learning_rate: float = Field(default=0.1, description="Learning rate")
+    # ML hyperparameters - optimized for scalping
+    n_estimators: int = Field(default=150, description="Number of trees (more for scalping precision)")
+    max_depth: int = Field(default=4, description="Shallow trees for scalping (prevent overfitting)")
+    learning_rate: float = Field(default=0.05, description="Lower learning rate for scalping stability")
     
     # SMC detection parameters
     swing_k: int = Field(default=3, description="K parameter for swing detection")
     liquidity_tolerance: float = Field(default=0.0002, description="Tolerance for equal levels")
     
-    # Telegram notifications
-    telegram_bot_token: str = Field(default="", description="Telegram bot token")
-    telegram_recipients: str = Field(default="", description="Comma-separated list of @channels or chat IDs")
+    # Telegram notifications - Separate bots for different signal types
+    telegram_scalp_bot_token: str = Field(default="", description="Telegram bot token for SCALP signals")
+    telegram_scalp_recipients: str = Field(default="", description="Chat IDs for SCALP signals")
+    telegram_swing_bot_token: str = Field(default="", description="Telegram bot token for SWING signals")
+    telegram_swing_recipients: str = Field(default="", description="Chat IDs for SWING signals")
+    telegram_day_bot_token: str = Field(default="", description="Telegram bot token for DAY signals")
+    telegram_day_recipients: str = Field(default="", description="Chat IDs for DAY signals")
+    
+    # Legacy telegram settings (for backward compatibility)
+    telegram_bot_token: str = Field(default="", description="Telegram bot token (legacy)")
+    telegram_recipients: str = Field(default="", description="Comma-separated list of @channels or chat IDs (legacy)")
     telegram_enabled: bool = Field(default=False, description="Enable Telegram notifications")
     telegram_timeout: int = Field(default=10, description="Request timeout in seconds")
     

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Standalone SMC Signals Scheduler Service
-Runs independently as a background service to generate signals every 15 minutes.
+Runs independently as a background service to generate DAY signals every 30 minutes.
 """
 import os
 import sys
@@ -50,7 +50,7 @@ class SchedulerService:
                 f.write(str(os.getpid()))
             
             self.logger.info("🚀 Starting SMC Signals Scheduler Service")
-            self.logger.info("🧪 TESTING MODE: Schedule every 3 minutes")
+            self.logger.info("📅 DAY TRADING MODE: Schedule every 30 minutes (0, 30)")
             
             # Initialize and start scheduler
             self.scheduler = SignalScheduler(self.config)

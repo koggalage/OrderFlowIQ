@@ -1,0 +1,1677 @@
+[
+  {
+    "timestamp": "2025-10-08T13:54:52.407362",
+    "signal": {
+      "id": "TEST001",
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "test_fvg_tap",
+      "confidence": 0.85
+    },
+    "trade": {
+      "success": true,
+      "order_id": "32",
+      "trade_id": null,
+      "instrument": "EUR_USD",
+      "units": 49999,
+      "direction": "LONG",
+      "entry_price": 1.16326,
+      "sl_price": 1.16306,
+      "tp_price": 1.16376,
+      "risk_amount": 9.999971,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T13:54:52.405311",
+      "signal_id": "TEST001"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T13:54:56.351290",
+    "signal": {
+      "id": "TEST002",
+      "symbol": "GBPUSD=X",
+      "direction": "SHORT",
+      "pattern": "test_double_top",
+      "confidence": 0.78
+    },
+    "trade": {
+      "success": true,
+      "order_id": "34",
+      "trade_id": null,
+      "instrument": "GBP_USD",
+      "units": -49999,
+      "direction": "SHORT",
+      "entry_price": 1.34238,
+      "sl_price": 1.3425799999999999,
+      "tp_price": 1.34188,
+      "risk_amount": 9.999971,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T13:54:56.351290",
+      "signal_id": "TEST002"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T13:55:00.736402",
+    "signal": {
+      "id": "TEST003",
+      "symbol": "USDJPY=X",
+      "direction": "LONG",
+      "pattern": "test_inside_bar",
+      "confidence": 0.92
+    },
+    "trade": {
+      "success": true,
+      "order_id": "36",
+      "trade_id": null,
+      "instrument": "USD_JPY",
+      "units": 76280,
+      "direction": "LONG",
+      "entry_price": 152.561,
+      "sl_price": 152.541,
+      "tp_price": 152.61100000000002,
+      "risk_amount": 9.999971,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T13:55:00.736402",
+      "signal_id": "TEST003"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T13:55:04.493368",
+    "signal": {
+      "id": "RETRY001",
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "pattern": "test_retry",
+      "confidence": 0.75
+    },
+    "trade": {
+      "success": true,
+      "order_id": "38",
+      "trade_id": null,
+      "instrument": "USD_CHF",
+      "units": -49999,
+      "direction": "SHORT",
+      "entry_price": 0.80105,
+      "sl_price": 0.80128,
+      "tp_price": 0.8005800000000001,
+      "risk_amount": 9.999971,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T13:55:04.493368",
+      "signal_id": "RETRY001"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T13:56:58.309308",
+    "signal": {
+      "id": "FINAL_TEST_1759931815",
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "final_system_test",
+      "confidence": 0.85
+    },
+    "trade": {
+      "success": true,
+      "order_id": "42",
+      "trade_id": null,
+      "instrument": "EUR_USD",
+      "units": 629,
+      "direction": "LONG",
+      "entry_price": 1.16352,
+      "sl_price": 1.1633200000000001,
+      "tp_price": 1.16402,
+      "risk_amount": 0.12585000000000002,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T13:56:58.305759",
+      "signal_id": "FINAL_TEST_1759931815"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:01:54.043117",
+    "signal": {
+      "id": "MULTI_TEST_1_1759932111",
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "fvg_tap",
+      "confidence": 0.85
+    },
+    "trade": {
+      "success": true,
+      "order_id": "47",
+      "trade_id": "47",
+      "instrument": "EUR_USD",
+      "units": 49025,
+      "direction": "LONG",
+      "entry_price": 1.16309,
+      "sl_price": 1.16289,
+      "tp_price": 1.16359,
+      "risk_amount": 9.805019,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:01:54.043117",
+      "signal_id": "MULTI_TEST_1_1759932111"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:01:57.976730",
+    "signal": {
+      "id": "MULTI_TEST_2_1759932111",
+      "symbol": "GBPUSD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 0.78
+    },
+    "trade": {
+      "success": true,
+      "order_id": "49",
+      "trade_id": "49",
+      "instrument": "GBP_USD",
+      "units": -49025,
+      "direction": "SHORT",
+      "entry_price": 1.34232,
+      "sl_price": 1.34252,
+      "tp_price": 1.34182,
+      "risk_amount": 9.805019,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:01:57.976730",
+      "signal_id": "MULTI_TEST_2_1759932111"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:02:02.205158",
+    "signal": {
+      "id": "MULTI_TEST_3_1759932111",
+      "symbol": "USDJPY=X",
+      "direction": "LONG",
+      "pattern": "inside_bar",
+      "confidence": 0.92
+    },
+    "trade": {
+      "success": true,
+      "order_id": "51",
+      "trade_id": "51",
+      "instrument": "USD_JPY",
+      "units": 74832,
+      "direction": "LONG",
+      "entry_price": 152.641,
+      "sl_price": 152.62099999999998,
+      "tp_price": 152.691,
+      "risk_amount": 9.805019,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:02:02.205158",
+      "signal_id": "MULTI_TEST_3_1759932111"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:02:06.355555",
+    "signal": {
+      "id": "MULTI_TEST_4_1759932111",
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "pattern": "rejection_block",
+      "confidence": 0.75
+    },
+    "trade": {
+      "success": true,
+      "order_id": "53",
+      "trade_id": "54",
+      "instrument": "USD_CHF",
+      "units": -49025,
+      "direction": "SHORT",
+      "entry_price": 0.80099,
+      "sl_price": 0.80119,
+      "tp_price": 0.80049,
+      "risk_amount": 9.805019,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:02:06.355555",
+      "signal_id": "MULTI_TEST_4_1759932111"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:02:10.500805",
+    "signal": {
+      "id": "MULTI_TEST_5_1759932111",
+      "symbol": "AUDUSD=X",
+      "direction": "LONG",
+      "pattern": "hammer_reversal",
+      "confidence": 0.83
+    },
+    "trade": {
+      "success": true,
+      "order_id": "57",
+      "trade_id": "58",
+      "instrument": "AUD_USD",
+      "units": 492,
+      "direction": "LONG",
+      "entry_price": 0.65812,
+      "sl_price": 0.6579200000000001,
+      "tp_price": 0.65862,
+      "risk_amount": 0.098575,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:02:10.496770",
+      "signal_id": "MULTI_TEST_5_1759932111"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:13:00.115484",
+    "signal": {
+      "id": "BATCH_3",
+      "symbol": "GBPUSD=X",
+      "direction": "LONG",
+      "pattern": "inside_bar",
+      "confidence": 0.78
+    },
+    "trade": {
+      "success": true,
+      "order_id": "61",
+      "trade_id": "61",
+      "instrument": "GBP_USD",
+      "units": 181,
+      "direction": "LONG",
+      "entry_price": 1.34332,
+      "sl_price": 1.34312,
+      "tp_price": 1.34382,
+      "risk_amount": 0.036279,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:13:00.115484",
+      "signal_id": "BATCH_3"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:13:04.082318",
+    "signal": {
+      "id": "BATCH_4",
+      "symbol": "EURUSD=X",
+      "direction": "SHORT",
+      "pattern": "rejection",
+      "confidence": 0.81
+    },
+    "trade": {
+      "success": true,
+      "order_id": "63",
+      "trade_id": "63",
+      "instrument": "EUR_USD",
+      "units": -181,
+      "direction": "SHORT",
+      "entry_price": 1.16326,
+      "sl_price": 1.16346,
+      "tp_price": 1.16276,
+      "risk_amount": 0.036206,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:13:04.073948",
+      "signal_id": "BATCH_4"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:17:20.386866",
+    "signal": {
+      "id": "BATCH_3",
+      "symbol": "GBPUSD=X",
+      "direction": "LONG",
+      "pattern": "inside_bar",
+      "confidence": 0.78
+    },
+    "trade": {
+      "success": true,
+      "order_id": "67",
+      "trade_id": "67",
+      "instrument": "GBP_USD",
+      "units": 47864,
+      "direction": "LONG",
+      "entry_price": 1.3434,
+      "sl_price": 1.3432,
+      "tp_price": 1.3438999999999999,
+      "risk_amount": 9.572826000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:17:20.386866",
+      "signal_id": "BATCH_3"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:17:24.330286",
+    "signal": {
+      "id": "BATCH_4",
+      "symbol": "EURUSD=X",
+      "direction": "SHORT",
+      "pattern": "rejection",
+      "confidence": 0.81
+    },
+    "trade": {
+      "success": true,
+      "order_id": "69",
+      "trade_id": "69",
+      "instrument": "EUR_USD",
+      "units": -47864,
+      "direction": "SHORT",
+      "entry_price": 1.16319,
+      "sl_price": 1.16339,
+      "tp_price": 1.16269,
+      "risk_amount": 9.572826000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:17:24.314023",
+      "signal_id": "BATCH_4"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:18:18.785603",
+    "signal": {
+      "id": "BATCH_1",
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "fvg_tap",
+      "confidence": 0.85
+    },
+    "trade": {
+      "success": true,
+      "order_id": "73",
+      "trade_id": "73",
+      "instrument": "EUR_USD",
+      "units": 47863,
+      "direction": "LONG",
+      "entry_price": 1.16313,
+      "sl_price": 1.16293,
+      "tp_price": 1.16363,
+      "risk_amount": 9.572696,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:18:18.772246",
+      "signal_id": "BATCH_1"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:18:22.847041",
+    "signal": {
+      "id": "BATCH_3",
+      "symbol": "GBPUSD=X",
+      "direction": "LONG",
+      "pattern": "inside_bar",
+      "confidence": 0.78
+    },
+    "trade": {
+      "success": true,
+      "order_id": "75",
+      "trade_id": "75",
+      "instrument": "GBP_USD",
+      "units": 48182,
+      "direction": "LONG",
+      "entry_price": 1.34333,
+      "sl_price": 1.34313,
+      "tp_price": 1.3438299999999999,
+      "risk_amount": 9.636408000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:18:22.843327",
+      "signal_id": "BATCH_3"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:18:26.867227",
+    "signal": {
+      "id": "BATCH_4",
+      "symbol": "EURUSD=X",
+      "direction": "SHORT",
+      "pattern": "rejection",
+      "confidence": 0.81
+    },
+    "trade": {
+      "success": true,
+      "order_id": "77",
+      "trade_id": "77",
+      "instrument": "EUR_USD",
+      "units": -48182,
+      "direction": "SHORT",
+      "entry_price": 1.16303,
+      "sl_price": 1.16323,
+      "tp_price": 1.16253,
+      "risk_amount": 9.636408000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:18:26.865084",
+      "signal_id": "BATCH_4"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T14:43:01.375599",
+    "signal": {
+      "id": "DIAGNOSTIC_1759934577",
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "diagnostic_test",
+      "confidence": 85
+    },
+    "trade": {
+      "success": true,
+      "order_id": "79",
+      "trade_id": "79",
+      "instrument": "EUR_USD",
+      "units": 48182,
+      "direction": "LONG",
+      "entry_price": 1.16345,
+      "sl_price": 1.1632500000000001,
+      "tp_price": 1.16395,
+      "risk_amount": 9.636408000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T14:43:01.359801",
+      "signal_id": "DIAGNOSTIC_1759934577"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T15:31:58.671922",
+    "signal": {
+      "id": null,
+      "symbol": "EURUSD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 80.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "89",
+      "trade_id": "89",
+      "instrument": "EUR_USD",
+      "units": -47557,
+      "direction": "SHORT",
+      "entry_price": 1.16178,
+      "sl_price": 1.16198,
+      "tp_price": 1.16128,
+      "risk_amount": 9.511557,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T15:31:58.664912",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T15:33:23.895133",
+    "signal": {
+      "id": null,
+      "symbol": "GBPUSD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 80.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "91",
+      "trade_id": "91",
+      "instrument": "GBP_USD",
+      "units": -47557,
+      "direction": "SHORT",
+      "entry_price": 1.34065,
+      "sl_price": 1.3408499999999999,
+      "tp_price": 1.34015,
+      "risk_amount": 9.511557,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T15:33:23.891411",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T15:33:27.750327",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "LONG",
+      "pattern": "double_bottom",
+      "confidence": 80.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "93",
+      "trade_id": "94",
+      "instrument": "USD_CAD",
+      "units": 47557,
+      "direction": "LONG",
+      "entry_price": 1.39559,
+      "sl_price": 1.3953900000000001,
+      "tp_price": 1.39609,
+      "risk_amount": 9.511557,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T15:33:27.743219",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T16:19:42.952102",
+    "signal": {
+      "id": null,
+      "symbol": "AUDUSD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.99514312600552
+    },
+    "trade": {
+      "success": true,
+      "order_id": "100",
+      "trade_id": "101",
+      "instrument": "AUD_USD",
+      "units": -49999,
+      "direction": "SHORT",
+      "entry_price": 0.65765,
+      "sl_price": 0.6578499999999999,
+      "tp_price": 0.65715,
+      "risk_amount": 9.999983,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T16:19:42.947060",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T16:19:46.436653",
+    "signal": {
+      "id": null,
+      "symbol": "USDJPY=X",
+      "direction": "LONG",
+      "pattern": "double_bottom",
+      "confidence": 89.99212464068674
+    },
+    "trade": {
+      "success": true,
+      "order_id": "104",
+      "trade_id": "104",
+      "instrument": "USD_JPY",
+      "units": 26341,
+      "direction": "LONG",
+      "entry_price": 152.737,
+      "sl_price": 152.71699999999998,
+      "tp_price": 152.787,
+      "risk_amount": 3.449282,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T16:19:46.430646",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T16:19:49.845339",
+    "signal": {
+      "id": null,
+      "symbol": "GBPUSD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.9883849063347
+    },
+    "trade": {
+      "success": true,
+      "order_id": "106",
+      "trade_id": "106",
+      "instrument": "GBP_USD",
+      "units": -17246,
+      "direction": "SHORT",
+      "entry_price": 1.33788,
+      "sl_price": 1.33808,
+      "tp_price": 1.33738,
+      "risk_amount": 3.449282,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T16:19:49.840965",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T16:19:53.208673",
+    "signal": {
+      "id": null,
+      "symbol": "USDCHF=X",
+      "direction": "LONG",
+      "pattern": "double_bottom",
+      "confidence": 89.98649763708649
+    },
+    "trade": {
+      "success": true,
+      "order_id": "108",
+      "trade_id": "109",
+      "instrument": "USD_CHF",
+      "units": 17246,
+      "direction": "LONG",
+      "entry_price": 0.8026,
+      "sl_price": 0.80239,
+      "tp_price": 0.80309,
+      "risk_amount": 3.449282,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T16:19:53.206657",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T16:19:57.035023",
+    "signal": {
+      "id": null,
+      "symbol": "EURUSD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.98419895575707
+    },
+    "trade": {
+      "success": true,
+      "order_id": "112",
+      "trade_id": "112",
+      "instrument": "EUR_USD",
+      "units": -100,
+      "direction": "SHORT",
+      "entry_price": 1.16021,
+      "sl_price": 1.16041,
+      "tp_price": 1.15971,
+      "risk_amount": 0.020091,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T16:19:57.032129",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T16:20:00.871332",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "LONG",
+      "pattern": "double_bottom",
+      "confidence": 89.98392190640251
+    },
+    "trade": {
+      "success": true,
+      "order_id": "114",
+      "trade_id": "114",
+      "instrument": "USD_CAD",
+      "units": 132,
+      "direction": "LONG",
+      "entry_price": 1.39556,
+      "sl_price": 1.39536,
+      "tp_price": 1.3960599999999999,
+      "risk_amount": 0.026574,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T16:20:00.865346",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T16:20:04.743935",
+    "signal": {
+      "id": null,
+      "symbol": "XAUUSD=X",
+      "direction": "LONG",
+      "pattern": "double_bottom",
+      "confidence": 89.94523337907567
+    },
+    "trade": {
+      "success": true,
+      "order_id": "116",
+      "trade_id": "116",
+      "instrument": "XAU_USD",
+      "units": 1,
+      "direction": "LONG",
+      "entry_price": 4053.225,
+      "sl_price": 4053.205,
+      "tp_price": 4053.275,
+      "risk_amount": 0.020091,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T16:20:04.739705",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:00:09.944821",
+    "signal": {
+      "id": null,
+      "symbol": "USDCHF=X",
+      "direction": "LONG",
+      "pattern": "double_bottom",
+      "confidence": 89.98649763708649
+    },
+    "trade": {
+      "success": true,
+      "order_id": "125",
+      "trade_id": "126",
+      "instrument": "USD_CHF",
+      "units": 49012,
+      "direction": "LONG",
+      "entry_price": 0.80229,
+      "sl_price": 0.80209,
+      "tp_price": 0.8027899999999999,
+      "risk_amount": 9.802484,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:00:09.941848",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:00:13.868499",
+    "signal": {
+      "id": null,
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "129",
+      "trade_id": "130",
+      "instrument": "USD_CHF",
+      "units": -377,
+      "direction": "SHORT",
+      "entry_price": 0.80217,
+      "sl_price": 0.80237,
+      "tp_price": 0.8016700000000001,
+      "risk_amount": 0.075408,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:00:13.863484",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:00:17.384739",
+    "signal": {
+      "id": null,
+      "symbol": "AUDUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "131",
+      "trade_id": "132",
+      "instrument": "AUD_USD",
+      "units": 904,
+      "direction": "LONG",
+      "entry_price": 0.65798,
+      "sl_price": 0.65778,
+      "tp_price": 0.65848,
+      "risk_amount": 0.18093299999999998,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:00:17.382046",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:00:21.115066",
+    "signal": {
+      "id": null,
+      "symbol": "NZDUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "135",
+      "trade_id": "136",
+      "instrument": "NZD_USD",
+      "units": 155,
+      "direction": "LONG",
+      "entry_price": 0.57778,
+      "sl_price": 0.57758,
+      "tp_price": 0.5782799999999999,
+      "risk_amount": 0.031039,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:00:21.109024",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:57:44.519995",
+    "signal": {
+      "id": null,
+      "symbol": "USDJPY=X",
+      "direction": "LONG",
+      "pattern": "double_bottom",
+      "confidence": 89.99212464068674
+    },
+    "trade": {
+      "success": true,
+      "order_id": "149",
+      "trade_id": "150",
+      "instrument": "USD_JPY",
+      "units": 209,
+      "direction": "LONG",
+      "entry_price": 152.881,
+      "sl_price": 152.861,
+      "tp_price": 152.931,
+      "risk_amount": 10.00004,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:57:44.519995",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:57:50.033937",
+    "signal": {
+      "id": null,
+      "symbol": "EURUSD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.98419895575707
+    },
+    "trade": {
+      "success": true,
+      "order_id": "153",
+      "trade_id": "154",
+      "instrument": "EUR_USD",
+      "units": -25000,
+      "direction": "SHORT",
+      "entry_price": 1.16059,
+      "sl_price": 1.16079,
+      "tp_price": 1.16009,
+      "risk_amount": 9.958933,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:57:50.033937",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:57:55.683180",
+    "signal": {
+      "id": null,
+      "symbol": "GBPUSD=X",
+      "direction": "SHORT",
+      "pattern": "fvg_tap",
+      "confidence": 80.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "157",
+      "trade_id": "158",
+      "instrument": "GBP_USD",
+      "units": -12680,
+      "direction": "SHORT",
+      "entry_price": 1.33788,
+      "sl_price": 1.33808,
+      "tp_price": 1.33738,
+      "risk_amount": 4.241382,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:57:55.683180",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:58:03.231378",
+    "signal": {
+      "id": null,
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "161",
+      "trade_id": "162",
+      "instrument": "EUR_USD",
+      "units": 3087,
+      "direction": "LONG",
+      "entry_price": 1.16068,
+      "sl_price": 1.16048,
+      "tp_price": 1.1611799999999999,
+      "risk_amount": 0.8960760000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:58:03.231378",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:58:09.005370",
+    "signal": {
+      "id": null,
+      "symbol": "USDJPY=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "163",
+      "trade_id": "164",
+      "instrument": "USD_JPY",
+      "units": -33,
+      "direction": "SHORT",
+      "entry_price": 152.872,
+      "sl_price": 152.89200000000002,
+      "tp_price": 152.822,
+      "risk_amount": 1.596667,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:58:09.002374",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:58:14.382719",
+    "signal": {
+      "id": null,
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "165",
+      "trade_id": "166",
+      "instrument": "USD_CHF",
+      "units": -7991,
+      "direction": "SHORT",
+      "entry_price": 0.80245,
+      "sl_price": 0.80264,
+      "tp_price": 0.8019400000000001,
+      "risk_amount": 1.6031250000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:58:14.379391",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:58:20.260620",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "169",
+      "trade_id": "170",
+      "instrument": "USD_CAD",
+      "units": 35,
+      "direction": "LONG",
+      "entry_price": 1.39608,
+      "sl_price": 1.39588,
+      "tp_price": 1.39658,
+      "risk_amount": 0.015114,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:58:20.251932",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T17:58:26.170958",
+    "signal": {
+      "id": null,
+      "symbol": "NZDUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "173",
+      "trade_id": "174",
+      "instrument": "NZD_USD",
+      "units": 77,
+      "direction": "LONG",
+      "entry_price": 0.57769,
+      "sl_price": 0.57751,
+      "tp_price": 0.5782099999999999,
+      "risk_amount": 0.01121,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T17:58:26.165515",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:26:30.549685",
+    "signal": {
+      "id": null,
+      "symbol": "USDJPY=X",
+      "direction": "LONG",
+      "pattern": "double_bottom",
+      "confidence": 89.99212464068674
+    },
+    "trade": {
+      "success": true,
+      "order_id": "201",
+      "trade_id": "202",
+      "instrument": "USD_JPY",
+      "units": 209,
+      "direction": "LONG",
+      "entry_price": 152.874,
+      "sl_price": 152.623,
+      "tp_price": 153.373,
+      "risk_amount": 10.000054,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:26:30.543397",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:26:38.263155",
+    "signal": {
+      "id": null,
+      "symbol": "EURUSD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.98419895575707
+    },
+    "trade": {
+      "success": true,
+      "order_id": "205",
+      "trade_id": "206",
+      "instrument": "EUR_USD",
+      "units": -2000,
+      "direction": "SHORT",
+      "entry_price": 1.16072,
+      "sl_price": 1.16323,
+      "tp_price": 1.1557300000000001,
+      "risk_amount": 9.954856,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:26:38.261111",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:26:44.483383",
+    "signal": {
+      "id": null,
+      "symbol": "GBPUSD=X",
+      "direction": "SHORT",
+      "pattern": "fvg_tap",
+      "confidence": 80.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "209",
+      "trade_id": "210",
+      "instrument": "GBP_USD",
+      "units": -2000,
+      "direction": "SHORT",
+      "entry_price": 1.33781,
+      "sl_price": 1.34031,
+      "tp_price": 1.33281,
+      "risk_amount": 9.433943000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:26:44.477476",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:26:51.873753",
+    "signal": {
+      "id": null,
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "213",
+      "trade_id": "214",
+      "instrument": "EUR_USD",
+      "units": 2000,
+      "direction": "LONG",
+      "entry_price": 1.16105,
+      "sl_price": 1.15853,
+      "tp_price": 1.16603,
+      "risk_amount": 8.843172,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:26:51.855438",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:27:05.908391",
+    "signal": {
+      "id": null,
+      "symbol": "USDJPY=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "217",
+      "trade_id": "218",
+      "instrument": "USD_JPY",
+      "units": -195,
+      "direction": "SHORT",
+      "entry_price": 152.839,
+      "sl_price": 153.088,
+      "tp_price": 152.338,
+      "risk_amount": 9.356265,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:27:05.905188",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:27:21.883187",
+    "signal": {
+      "id": null,
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "219",
+      "trade_id": "220",
+      "instrument": "USD_CHF",
+      "units": -1998,
+      "direction": "SHORT",
+      "entry_price": 0.80236,
+      "sl_price": 0.80484,
+      "tp_price": 0.79734,
+      "risk_amount": 9.396180000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:27:21.876031",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:27:36.975039",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "223",
+      "trade_id": "224",
+      "instrument": "USD_CAD",
+      "units": 1998,
+      "direction": "LONG",
+      "entry_price": 1.39605,
+      "sl_price": 1.3934900000000001,
+      "tp_price": 1.40099,
+      "risk_amount": 8.928046,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:27:36.963709",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:27:50.957518",
+    "signal": {
+      "id": null,
+      "symbol": "NZDUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "227",
+      "trade_id": "228",
+      "instrument": "NZD_USD",
+      "units": 1998,
+      "direction": "LONG",
+      "entry_price": 0.57786,
+      "sl_price": 0.57532,
+      "tp_price": 0.58282,
+      "risk_amount": 8.491586999999999,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:27:50.917826",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:30:19.652168",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "SHORT",
+      "pattern": "fvg_tap",
+      "confidence": 80.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "231",
+      "trade_id": "232",
+      "instrument": "USD_CAD",
+      "units": -1998,
+      "direction": "SHORT",
+      "entry_price": 1.39571,
+      "sl_price": 1.39821,
+      "tp_price": 1.3907100000000001,
+      "risk_amount": 8.193560999999999,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:30:19.646502",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:30:26.409198",
+    "signal": {
+      "id": null,
+      "symbol": "GBPUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "235",
+      "trade_id": "236",
+      "instrument": "GBP_USD",
+      "units": 1996,
+      "direction": "LONG",
+      "entry_price": 1.33836,
+      "sl_price": 1.33595,
+      "tp_price": 1.3434499999999998,
+      "risk_amount": 8.630116000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:30:26.401156",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:30:33.729910",
+    "signal": {
+      "id": null,
+      "symbol": "AUDUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "237",
+      "trade_id": "238",
+      "instrument": "AUD_USD",
+      "units": 1994,
+      "direction": "LONG",
+      "entry_price": 0.65829,
+      "sl_price": 0.65576,
+      "tp_price": 0.66326,
+      "risk_amount": 9.213175,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:30:33.726029",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:30:59.074428",
+    "signal": {
+      "id": null,
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "241",
+      "trade_id": "242",
+      "instrument": "EUR_USD",
+      "units": 1994,
+      "direction": "LONG",
+      "entry_price": 1.16152,
+      "sl_price": 1.15903,
+      "tp_price": 1.1665299999999998,
+      "risk_amount": 8.893612000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:30:59.074428",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:42:02.867994",
+    "signal": {
+      "id": null,
+      "symbol": "USDJPY=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "245",
+      "trade_id": "246",
+      "instrument": "USD_JPY",
+      "units": -176,
+      "direction": "SHORT",
+      "entry_price": 152.668,
+      "sl_price": 152.917,
+      "tp_price": 152.167,
+      "risk_amount": 8.402238,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:42:02.867994",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:45:21.098370",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "251",
+      "trade_id": "252",
+      "instrument": "USD_CAD",
+      "units": -1993,
+      "direction": "SHORT",
+      "entry_price": 1.39551,
+      "sl_price": 1.39802,
+      "tp_price": 1.3905200000000002,
+      "risk_amount": 8.365256,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:45:21.093767",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:48:52.190674",
+    "signal": {
+      "id": "test_dup_001",
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "test_duplicate_prevention",
+      "confidence": 0.75
+    },
+    "trade": {
+      "success": true,
+      "order_id": "255",
+      "trade_id": "256",
+      "instrument": "EUR_USD",
+      "units": 1993,
+      "direction": "LONG",
+      "entry_price": 1.16183,
+      "sl_price": 1.15938,
+      "tp_price": 1.16688,
+      "risk_amount": 7.927595,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:48:52.179381",
+      "signal_id": "test_dup_001"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T18:50:16.939421",
+    "signal": {
+      "id": "test_dup_001",
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "test_duplicate_prevention",
+      "confidence": 0.75
+    },
+    "trade": {
+      "success": true,
+      "order_id": "259",
+      "trade_id": "260",
+      "instrument": "EUR_USD",
+      "units": 1993,
+      "direction": "LONG",
+      "entry_price": 1.16198,
+      "sl_price": 1.15948,
+      "tp_price": 1.16698,
+      "risk_amount": 7.421422,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T18:50:16.935984",
+      "signal_id": "test_dup_001"
+    }
+  },
+  {
+    "timestamp": "2025-10-08T19:19:31.557547",
+    "signal": {
+      "id": null,
+      "symbol": "GBPUSD=X",
+      "direction": "LONG",
+      "pattern": "double_bottom",
+      "confidence": 89.99820523174944
+    },
+    "trade": {
+      "success": true,
+      "order_id": "263",
+      "trade_id": "264",
+      "instrument": "GBP_USD",
+      "units": 1993,
+      "direction": "LONG",
+      "entry_price": 1.33934,
+      "sl_price": 1.33683,
+      "tp_price": 1.3443299999999998,
+      "risk_amount": 6.949668000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-08T19:19:31.554252",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T01:49:47.072035",
+    "signal": {
+      "id": null,
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.99925157169943
+    },
+    "trade": {
+      "success": true,
+      "order_id": "275",
+      "trade_id": "276",
+      "instrument": "USD_CHF",
+      "units": -1990,
+      "direction": "SHORT",
+      "entry_price": 0.8006,
+      "sl_price": 0.80309,
+      "tp_price": 0.79559,
+      "risk_amount": 6.101955,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T01:49:47.070031",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T01:49:48.178525",
+    "signal": {
+      "id": null,
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.99925157169943
+    },
+    "trade": {
+      "success": true,
+      "order_id": "279",
+      "trade_id": "280",
+      "instrument": "USD_CHF",
+      "units": -1990,
+      "direction": "SHORT",
+      "entry_price": 0.8006,
+      "sl_price": 0.80309,
+      "tp_price": 0.79559,
+      "risk_amount": 6.1019250000000005,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T01:49:48.178525",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T02:05:10.487669",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "283",
+      "trade_id": "284",
+      "instrument": "USD_CAD",
+      "units": -1990,
+      "direction": "SHORT",
+      "entry_price": 1.39434,
+      "sl_price": 1.3968399999999999,
+      "tp_price": 1.38934,
+      "risk_amount": 5.094606,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T02:05:10.484711",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T02:05:11.496251",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "287",
+      "trade_id": "288",
+      "instrument": "USD_CAD",
+      "units": -1990,
+      "direction": "SHORT",
+      "entry_price": 1.39435,
+      "sl_price": 1.3968399999999999,
+      "tp_price": 1.38934,
+      "risk_amount": 5.095123,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T02:05:11.496251",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T02:38:02.845352",
+    "signal": {
+      "id": null,
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.99925157169943
+    },
+    "trade": {
+      "success": true,
+      "order_id": "291",
+      "trade_id": "292",
+      "instrument": "USD_CHF",
+      "units": -1990,
+      "direction": "SHORT",
+      "entry_price": 0.80047,
+      "sl_price": 0.8029999999999999,
+      "tp_price": 0.7955,
+      "risk_amount": 4.380859,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T02:38:02.836615",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T02:38:19.524460",
+    "signal": {
+      "id": null,
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.99925157169943
+    },
+    "trade": {
+      "success": true,
+      "order_id": "295",
+      "trade_id": "296",
+      "instrument": "USD_CHF",
+      "units": -1990,
+      "direction": "SHORT",
+      "entry_price": 0.80047,
+      "sl_price": 0.8029799999999999,
+      "tp_price": 0.79548,
+      "risk_amount": 4.390242,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T02:38:19.518760",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T02:44:01.782896",
+    "signal": {
+      "id": null,
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "299",
+      "trade_id": "300",
+      "instrument": "EUR_USD",
+      "units": 1990,
+      "direction": "LONG",
+      "entry_price": 1.16461,
+      "sl_price": 1.16214,
+      "tp_price": 1.1696399999999998,
+      "risk_amount": 3.494093,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T02:44:01.755919",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T03:15:29.111238",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.9842363967269
+    },
+    "trade": {
+      "success": true,
+      "order_id": "303",
+      "trade_id": "304",
+      "instrument": "USD_CAD",
+      "units": -1990,
+      "direction": "SHORT",
+      "entry_price": 1.394,
+      "sl_price": 1.3964999999999999,
+      "tp_price": 1.389,
+      "risk_amount": 2.836037,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T03:15:29.108934",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T03:15:29.360760",
+    "signal": {
+      "id": null,
+      "symbol": "USDCAD=X",
+      "direction": "SHORT",
+      "pattern": "double_top",
+      "confidence": 89.9842363967269
+    },
+    "trade": {
+      "success": true,
+      "order_id": "307",
+      "trade_id": "308",
+      "instrument": "USD_CAD",
+      "units": -1990,
+      "direction": "SHORT",
+      "entry_price": 1.39401,
+      "sl_price": 1.3964999999999999,
+      "tp_price": 1.389,
+      "risk_amount": 2.836037,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T03:15:29.352601",
+      "signal_id": "unknown"
+    }
+  },
+  {
+    "timestamp": "2025-10-09T03:15:35.619188",
+    "signal": {
+      "id": null,
+      "symbol": "AUDUSD=X",
+      "direction": "SHORT",
+      "pattern": "liquidity_sweep_bos",
+      "confidence": 70.0
+    },
+    "trade": {
+      "success": true,
+      "order_id": "311",
+      "trade_id": "312",
+      "instrument": "AUD_USD",
+      "units": -1990,
+      "direction": "SHORT",
+      "entry_price": 0.6596,
+      "sl_price": 0.6620999999999999,
+      "tp_price": 0.6546,
+      "risk_amount": 1.9730400000000001,
+      "risk_percent": 1.0,
+      "timestamp": "2025-10-09T03:15:35.619188",
+      "signal_id": "unknown"
+    }
+  }
+]

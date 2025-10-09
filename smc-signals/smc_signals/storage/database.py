@@ -2,7 +2,7 @@
 
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Any, Union
 import json
 import sqlite3
 
@@ -37,8 +37,15 @@ logger = get_logger(__name__)
 class DatabaseManager:
     """Manages SQLite database operations."""
     
-    def __init__(self, db_path: Optional[Path] = None):
-        self.db_path = db_path or settings.get_db_path()
+    def __init__(self, db_path: Optional[Union[str, Path]] = None):
+        # Convert to Path object if string provided
+        if db_path is None:
+            self.db_path = settings.get_db_path()
+        elif isinstance(db_path, str):
+            self.db_path = Path(db_path)
+        else:
+            self.db_path = db_path
+            
         self.engine: Optional[Engine] = None
         self.metadata = MetaData()
         
@@ -102,7 +109,13 @@ class DatabaseManager:
             Column('outcome', String(20), nullable=True),  # WIN/LOSS/PENDING
             Column('outcome_pips', Float, nullable=True),
             Column('outcome_updated_at', DateTime, nullable=True),
-            Column('notified_at', DateTime, nullable=True)  # Telegram notification timestamp
+            Column('notified_at', DateTime, nullable=True),  # Telegram notification timestamp
+            # SCALP-specific fields
+            Column('signal_type', String(10), default='swing'),  # 'swing', 'scalp', or 'day'
+            Column('timeframe', String(10), default='15m'),  # '1m', '5m', '15m', etc.
+            Column('pattern', String(50), nullable=True),  # Pattern/setup name for SCALP
+            Column('valid_until', DateTime, nullable=True),  # Expiry time for SCALP signals
+            Column('setup_index', Integer, nullable=True)  # Setup index from original system
         )
         
         # Signal performance tracking
@@ -307,7 +320,13 @@ class DatabaseManager:
                             reasoning=signal.get("reasoning"),
                             setup_data=self._extract_setup_data(signal),
                             features=signal.get("features", {}),
-                            created_at=datetime.now()
+                            created_at=datetime.now(),
+                            # New SCALP columns
+                            signal_type=signal.get("signal_type", "swing"),
+                            timeframe=signal.get("timeframe", "15m"),
+                            pattern=signal.get("pattern", signal.get("setup_type", "")),
+                            valid_until=signal.get("valid_until"),
+                            setup_index=signal.get("setup_index", 0)
                         )
                     )
                     
@@ -320,9 +339,10 @@ class DatabaseManager:
         
         logger.info(f"Saved {len(signal_ids)} new signals")
         
-        # Send Telegram notifications for new signals
-        if signal_ids:
-            self._send_notifications_for_new_signals(signals, signal_ids)
+        # Disable database notifications - use scheduler notifications only
+        # This prevents duplicate messages
+        # if signal_ids:
+        #     self._send_notifications_for_new_signals(signals, signal_ids)
         
         return signal_ids
     
@@ -471,6 +491,9 @@ class DatabaseManager:
             import pytz
             singapore_tz = pytz.timezone('Asia/Singapore')
             
+            # Collect SCALP signals for summary
+            scalp_signals_for_summary = []
+            
             # Send notifications for each new signal with 70%+ confidence
             for i, signal_id in enumerate(signal_ids):
                 if i < len(signals):
@@ -479,21 +502,75 @@ class DatabaseManager:
                     
                     # Only send notifications for high-quality signals (70%+ confidence)
                     if signal.get('confidence', 0) >= 70:
-                        # Send Telegram notification
-                        success = send_signal_notification(signal)
+                        signal_type = signal.get('signal_type', '').lower()
                         
-                        if success:
-                            # Mark signal as notified
+                        if signal_type == 'scalp':
+                            # For SCALP signals: only collect for summary, don't send individual notifications
+                            scalp_signals_for_summary.append(signal)
+                            # Mark as notified since we'll send summary
                             self._mark_signal_as_notified(signal_id)
                             singapore_time = datetime.now(singapore_tz).strftime('%Y-%m-%d %H:%M:%S SGT')
-                            logger.info(f"Telegram notification sent for {signal['symbol']} {signal['direction']} signal at {singapore_time}")
+                            logger.info(f"SCALP signal {signal['symbol']} {signal['direction']} collected for summary at {singapore_time}")
+                        elif signal_type == 'day':
+                            # For DAY signals: skip individual notifications (handled by scheduler)
+                            self._mark_signal_as_notified(signal_id)
+                            singapore_time = datetime.now(singapore_tz).strftime('%Y-%m-%d %H:%M:%S SGT')
+                            logger.info(f"DAY signal {signal['symbol']} {signal['direction']} - notifications handled by scheduler at {singapore_time}")
                         else:
-                            logger.debug(f"Telegram notification failed for signal {signal_id}")
+                            # For SWING signals: send individual notifications as before
+                            success = send_signal_notification(signal)
+                            
+                            if success:
+                                # Mark signal as notified
+                                self._mark_signal_as_notified(signal_id)
+                                singapore_time = datetime.now(singapore_tz).strftime('%Y-%m-%d %H:%M:%S SGT')
+                                logger.info(f"Telegram notification sent for {signal['symbol']} {signal['direction']} signal at {singapore_time}")
+                            else:
+                                logger.debug(f"Telegram notification failed for signal {signal_id}")
                     else:
                         logger.debug(f"Signal {signal_id} confidence {signal.get('confidence', 0):.1f}% below notification threshold (70%)")
+            
+            # Send SCALP summary if we have SCALP signals (only once per batch)
+            if scalp_signals_for_summary:
+                logger.info(f"Preparing to send SCALP summary for {len(scalp_signals_for_summary)} signals from this batch")
+                self._send_scalp_summary(scalp_signals_for_summary)
+            else:
+                logger.debug("No SCALP signals in this batch - no summary to send")
         
         except Exception as e:
             logger.error(f"Error sending Telegram notifications: {e}")
+    
+    def _send_scalp_summary(self, scalp_signals: List[Dict]):
+        """Send SCALP signals summary table (once per batch).
+        
+        Args:
+            scalp_signals: List of SCALP signal dictionaries from current batch
+        """
+        try:
+            from smc_signals.notifications.telegram import get_notifier
+            
+            notifier = get_notifier()
+            if notifier.enabled and scalp_signals:
+                # Log the batch being processed
+                signal_info = [(s.get('symbol', 'N/A'), s.get('direction', 'N/A')) for s in scalp_signals]
+                logger.info(f"Sending single SCALP summary for batch: {signal_info}")
+                
+                # Wait a moment before sending summary
+                import time
+                time.sleep(2)
+                
+                # Send summary (single message for entire batch)
+                results = notifier.send_scalp_summary(scalp_signals)
+                
+                if results:
+                    logger.info(f"✅ SCALP summary sent successfully for {len(scalp_signals)} signals in one message")
+                else:
+                    logger.debug("❌ SCALP summary notification failed")
+            else:
+                logger.debug("SCALP summary not sent - notifier disabled or no signals")
+                    
+        except Exception as e:
+            logger.error(f"Error sending SCALP summary: {e}")
     
     def _mark_signal_as_notified(self, signal_id: int):
         """Mark a signal as notified in the database.
@@ -564,7 +641,9 @@ class DatabaseManager:
     
     def _create_signal_id(self, signal: Dict) -> str:
         """Create unique signal ID."""
-        return f"{signal['symbol']}_{signal['direction']}_{signal['setup_index']}_{signal['model_version']}"
+        setup_index = signal.get('setup_index', 0)
+        model_version = signal.get('model_version', 'unknown')
+        return f"{signal['symbol']}_{signal['direction']}_{setup_index}_{model_version}"
     
     def _extract_setup_data(self, signal: Dict) -> Dict:
         """Extract setup-specific data for storage."""

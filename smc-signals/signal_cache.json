@@ -1,0 +1,114 @@
+{
+  "signals": {
+    "78eeb03ecfa7": {
+      "symbol": "USDCHF=X",
+      "direction": "SHORT",
+      "entry_price": 0.80072,
+      "pattern": "double_top",
+      "timestamp": "2025-10-09T10:36:20.158085",
+      "confidence": 89.99925157169943
+    },
+    "373f418c0c77": {
+      "symbol": "NZDUSD=X",
+      "direction": "LONG",
+      "entry_price": 0.5797,
+      "pattern": "fvg_tap",
+      "timestamp": "2025-10-09T10:36:20.179518",
+      "confidence": 80.0
+    },
+    "f1bba976bdd3": {
+      "symbol": "EURUSD=X",
+      "direction": "LONG",
+      "entry_price": 1.16418,
+      "pattern": "liquidity_sweep_bos",
+      "timestamp": "2025-10-09T10:36:20.191846",
+      "confidence": 70.0
+    },
+    "f336b7ad90c5": {
+      "symbol": "GBPUSD=X",
+      "direction": "LONG",
+      "entry_price": 1.34123,
+      "pattern": "liquidity_sweep_bos",
+      "timestamp": "2025-10-09T10:36:20.201336",
+      "confidence": 70.0
+    },
+    "06d386323562": {
+      "symbol": "USDJPY=X",
+      "direction": "LONG",
+      "entry_price": 152.558,
+      "pattern": "liquidity_sweep_bos",
+      "timestamp": "2025-10-09T10:36:20.212281",
+      "confidence": 70.0
+    },
+    "d4f7d2d36e43": {
+      "symbol": "USDCAD=X",
+      "direction": "SHORT",
+      "entry_price": 1.39406,
+      "pattern": "double_top",
+      "timestamp": "2025-10-09T11:15:24.597037",
+      "confidence": 89.9842363967269
+    },
+    "dea699d1781e": {
+      "symbol": "GBPUSD=X",
+      "direction": "SHORT",
+      "entry_price": 1.34102,
+      "pattern": "fvg_tap",
+      "timestamp": "2025-10-09T11:15:24.606638",
+      "confidence": 80.0
+    },
+    "c63fe8c7949b": {
+      "symbol": "USDJPY=X",
+      "direction": "LONG",
+      "entry_price": 152.571,
+      "pattern": "fvg_tap",
+      "timestamp": "2025-10-09T11:15:24.611498",
+      "confidence": 80.0
+    },
+    "e48c7cc840e4": {
+      "symbol": "EURUSD=X",
+      "direction": "SHORT",
+      "entry_price": 1.16414,
+      "pattern": "liquidity_sweep_bos",
+      "timestamp": "2025-10-09T11:15:24.611498",
+      "confidence": 70.0
+    },
+    "eafe65a6aa2a": {
+      "symbol": "USDCHF=X",
+      "direction": "LONG",
+      "entry_price": 0.80084,
+      "pattern": "liquidity_sweep_bos",
+      "timestamp": "2025-10-09T11:15:24.621209",
+      "confidence": 70.0
+    },
+    "83aa45b92027": {
+      "symbol": "AUDUSD=X",
+      "direction": "SHORT",
+      "entry_price": 0.65964,
+      "pattern": "liquidity_sweep_bos",
+      "timestamp": "2025-10-09T11:15:24.621209",
+      "confidence": 70.0
+    },
+    "3437beabb6fc": {
+      "symbol": "NZDUSD=X",
+      "direction": "SHORT",
+      "entry_price": 0.57981,
+      "pattern": "liquidity_sweep_bos",
+      "timestamp": "2025-10-09T11:15:24.627320",
+      "confidence": 70.0
+    }
+  },
+  "processed": [
+    "f1bba976bdd3",
+    "eafe65a6aa2a",
+    "dea699d1781e",
+    "3437beabb6fc",
+    "f336b7ad90c5",
+    "78eeb03ecfa7",
+    "e48c7cc840e4",
+    "c63fe8c7949b",
+    "06d386323562",
+    "373f418c0c77",
+    "83aa45b92027",
+    "d4f7d2d36e43"
+  ]
+}

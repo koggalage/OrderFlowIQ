@@ -33,7 +33,11 @@ if __name__ == "__main__":
         
         # Keep the script running
         print("Scheduler started successfully!")
-        signal.pause()  # Wait for signals
+        
+        # Use a simple infinite loop instead of signal.pause() for Windows compatibility
+        import time
+        while True:
+            time.sleep(1)
         
     except KeyboardInterrupt:
         print("\nScheduler stopped by user")
